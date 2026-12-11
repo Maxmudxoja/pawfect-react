@@ -9,6 +9,20 @@ export enum BookingStatus {
   NO_SHOW = "NO_SHOW",
 }
 
+// Ruxsat etilgan o'tishlar (backend bilan bir xil). User faqat BOOKED -> CANCELLED qila oladi; qolganini admin/cron qiladi.
+export const BOOKING_TRANSITIONS: Record<BookingStatus, BookingStatus[]> = {
+  [BookingStatus.BOOKED]: [BookingStatus.CHECKED_IN, BookingStatus.CANCELLED, BookingStatus.NO_SHOW],
+  [BookingStatus.CHECKED_IN]: [BookingStatus.DONE],
+  [BookingStatus.DONE]: [],
+  [BookingStatus.CANCELLED]: [],
+  [BookingStatus.NO_SHOW]: [],
+};
+
+// Aktiv (hali yakunlanmagan) statuslar: keyingi o'tishi borlari — hozir BOOKED va CHECKED_IN (backend'dagi kabi jadvaldan).
+export const ACTIVE_BOOKING_STATUSES: BookingStatus[] = (Object.keys(BOOKING_TRANSITIONS) as BookingStatus[]).filter(
+  (status) => BOOKING_TRANSITIONS[status].length > 0,
+);
+
 // Hamma vaqtlar 30 daqiqalik slotlarga bo'linadi.
 export const SLOT_MINUTES = 30;
 
