@@ -21,8 +21,8 @@ export interface AppRootState {
 
 /** HOMEPAGE*/
 export interface HomePageState {
-  popularProducts: Product[]; // Burak: popularDishes
-  newProducts: Product[]; //     Burak: newDishes
+  popularProducts: Product[]; // eng ko'p ko'rilgan mahsulotlar
+  newProducts: Product[]; //     yangi mahsulotlar
   services: Service[];
   groomers: Groomer[];
   topUsers: Member[];
