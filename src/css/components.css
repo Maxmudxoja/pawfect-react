@@ -133,6 +133,14 @@
 .pf-page-head {
   margin-bottom: 24px;
 }
+/* Sarlavha + o'ng tomonda amal tugmasi (masalan "Add pet"). */
+.pf-page-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
 .pf-page-ko {
   margin: 0 0 4px;
   font-size: 14px;

@@ -2,6 +2,7 @@
 
 import { Member } from "./member";
 import { Order } from "./orders";
+import { Pet } from "./pet";
 import { Product } from "./product";
 import { Groomer, Service } from "./service";
 
@@ -10,6 +11,7 @@ export interface AppRootState {
   homePage: HomePageState;
   productsPage: ProductsPageState;
   ordersPage: OrderPageState;
+  petsPage: PetsPageState;
 }
 
 /** HOMEPAGE*/
@@ -33,4 +35,11 @@ export interface ProductsPageState {
 
 export interface OrderPageState {
   orders: Order[]; // faol tab (status) va sahifadagi buyurtmalar
+}
+
+/** PETS PAGE */
+
+export interface PetsPageState {
+  pets: Pet[]; //            /pets ro'yxati
+  chosenPet: Pet | null; //  /pets/:id va tahrirlash
 }

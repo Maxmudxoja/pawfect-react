@@ -4,6 +4,7 @@ import HomePageReducer from "./screens/homePage/slice";
 import reduxLogger from "redux-logger";
 import ProductPageReducer from "./screens/productsPage/slice";
 import OrdersPageReducer from "./screens/ordersPage/slice";
+import PetsPageReducer from "./screens/petsPage/slice";
 
 export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
@@ -13,6 +14,7 @@ export const store = configureStore({
     homePage: HomePageReducer,
     productsPage: ProductPageReducer,
     ordersPage: OrdersPageReducer,
+    petsPage: PetsPageReducer,
   },
 });
 

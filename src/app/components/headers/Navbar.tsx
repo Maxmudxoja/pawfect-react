@@ -48,6 +48,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", exact: true },
   { to: "/products", label: "Shop" },
+  { to: "/pets", label: "My pets", authOnly: true },
   { to: "/orders", label: "Orders", authOnly: true },
   { to: "/help", label: "Help" },
 ];
