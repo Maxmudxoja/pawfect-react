@@ -1,5 +1,5 @@
 // FOOTER: logo, qisqa tavsif, bo'limlar va salon bilan bog'lanish. Matnlar inglizcha (UI tili).
-// Salon manzili / telefoni hozircha umumiy matn; haqiqiy ma'lumot F3 da /member/restaurant (SHOP profili) dan olinishi mumkin.
+// Salon bilan bog'lanish ma'lumoti (telefon, manzil, ish vaqti) — Help sahifasida, /member/shop va groomer jadvallaridan.
 import React from "react";
 import { Container } from "@mui/material";
 import { Link } from "react-router-dom";

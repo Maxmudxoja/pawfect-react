@@ -20,11 +20,10 @@ class MemberService {
     }
   }
 
-  // GET /member/restaurant — salon (SHOP) ochiq profili. Nomi F3 da getShop ga o'zgaradi.
-  // GET /member/restaurant — salon (SHOP) ma'lumoti; endpoint nomi backend'da hali Burak'dan qolgan.
+  // GET /member/shop — salon (SHOP) ochiq profili: nick, telefon, manzil, rasm (login shart emas).
   public async getShop(): Promise<Member> {
     try {
-      const result = await api.get<Member>("/member/restaurant");
+      const result = await api.get<Member>("/member/shop");
       return result.data;
     } catch (err) {
       console.log("Error, getShop: ", err);
