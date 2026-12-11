@@ -5,7 +5,6 @@
   "dependencies": {
     "@emotion/react": "11",
     "@emotion/styled": "11",
-    "@material-ui/core": "^4.12.4",
     "@mui/icons-material": "^5.8.4",
     "@mui/joy": "^5.0.0-beta.52",
     "@mui/lab": "^5.0.0-alpha.86",
@@ -21,7 +20,6 @@
     "react-router-dom": "^5.1.9",
     "react-scripts": "5.0.0",
     "redux-logger": "^3.0.6",
-    "styled-components": "5.3.5",
     "swiper": "^8.3.1",
     "typescript": "~4.9.5",
     "web-vitals": "^2.1.4"
@@ -33,8 +31,7 @@
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
     "@types/react-router-dom": "^5.3.3",
-    "@types/redux-logger": "^3.0.13",
-    "@types/styled-components": "5"
+    "@types/redux-logger": "^3.0.13"
   },
   "scripts": {
     "start": "react-scripts start",

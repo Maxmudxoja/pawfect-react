@@ -1,39 +1,38 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-float infinite 3s ease-in-out;
-  }
-}
-
-.App-header {
+/* APP LAYOUT: sahifa skeleti (navbar + main + footer). Tokenlar css/index.css da. */
+#root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
 }
 
-.App-link {
-  color: rgb(112, 76, 182);
+.pf-main {
+  flex: 1 0 auto;
+  outline: none;
 }
 
-@keyframes App-logo-float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+/* Matnga o'xshagan tugma (masalan "Create an account"). */
+.pf-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Auth dialog matnlari. */
+.pf-auth-title {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+}
+.pf-auth-sub {
+  margin: 6px 0 20px;
+  text-align: center;
+}
+.pf-auth-switch {
+  margin: 18px 0 0;
+  text-align: center;
 }
