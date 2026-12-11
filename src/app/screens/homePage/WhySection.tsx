@@ -36,7 +36,7 @@ const POINTS: WhyPoint[] = [
   {
     photo: "why-reminders",
     alt: "Warm sepia close-up of a small fluffy dog looking up with its tongue out",
-    position: "50% 72%",
+    position: "50% 50%", // WebP o'zi 16:10 kadr (ko'zgu: it kadr ichiga qaraydi)
     icon: <NotificationsActiveOutlined />,
     title: "Reminders for vaccines and visits",
     text: "We remind you the day before your grooming and a week before a vaccine is due.",

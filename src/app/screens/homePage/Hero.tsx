@@ -35,6 +35,7 @@ interface HeroSlide {
   widths: number[]; // mavjud kengliklar (kichikdan kattaga); asl rasm kichik bo'lsa kattalashtirilmaydi
   alt: string;
   position: string; // object-position: yuz kesilmasin (desktop'da keng, telefonda kvadratga yaqin kadr)
+  shade?: "left"; //   "left": soya faqat chapdan (matn ortida) — o'ngdagi yuz/ko'zlar ochiq qoladi
   title: string;
   ko: string;
   lead: string;
@@ -74,9 +75,10 @@ export default function Hero({ onSignupClick }: HeroProps) {
     {
       key: "shop",
       image: "cat",
-      widths: [960], // asl foto vertikal va 985 px — kattalashtirmaymiz; cover bilan tabiiy kesiladi
-      alt: "A tabby cat with green eyes lying on a warm wooden floor, looking at the camera",
-      position: "70% 20%",
+      widths: [960, 1920],
+      alt: "A tabby cat with one blue and one green eye lying on its side on a carpet, looking up at the camera",
+      position: "70% 33%",
+      shade: "left",
       title: "Everything your pet needs",
       ko: "우리 아이에게 필요한 모든 것",
       lead: `Food, snacks, toys and care products for dogs and cats — free delivery from ${formatKRW(FREE_DELIVERY_MIN)}.`,
@@ -177,7 +179,7 @@ export default function Hero({ onSignupClick }: HeroProps) {
               // React 18 fetchPriority'ni tanimaydi — kichik harfli DOM atributi sifatida beramiz.
               {...(i === 0 ? { fetchpriority: "high" } : {})}
             />
-            <div className="pf-hero-shade" aria-hidden="true" />
+            <div className={`pf-hero-shade${slide.shade ? ` pf-hero-shade--${slide.shade}` : ""}`} aria-hidden="true" />
             <Container className="pf-hero-inner">
               <div className="pf-hero-copy">
                 {i === 0 ? (

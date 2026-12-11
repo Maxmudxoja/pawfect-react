@@ -29,6 +29,19 @@
     linear-gradient(to top, rgba(28, 18, 12, 0.82) 0%, rgba(28, 18, 12, 0.62) 38%, rgba(28, 18, 12, 0) 72%),
     linear-gradient(to right, rgba(28, 18, 12, 0.45) 0%, rgba(28, 18, 12, 0) 60%);
 }
+/* Chapdan soya: yuz o'ngda bo'lgan slayd uchun. To'xtash nuqtalari matn ustunining o'ng chetiga bog'langan
+   (Container lg 1200 + 24px gutter + 560px matn), shuning uchun har kenglikda matn qorong'i fonda, yuz esa ochiq.
+   Oq matn kontrasti matn zonasida ≥ 11:1 (900–1920px da o'lchangan). */
+.pf-hero-shade--left {
+  --pf-shade-end: calc(max(24px, 50% - 576px) + 580px);
+  background: linear-gradient(
+    to right,
+    rgba(28, 18, 12, 0.88) 0%,
+    rgba(28, 18, 12, 0.84) var(--pf-shade-end),
+    rgba(28, 18, 12, 0.4) calc(var(--pf-shade-end) + 110px),
+    rgba(28, 18, 12, 0) calc(var(--pf-shade-end) + 200px)
+  );
+}
 .pf-hero-inner {
   position: relative;
   display: flex;
@@ -241,6 +254,10 @@
 }
 
 @media (max-width: 599px) {
+  /* Telefonda matn butun kenglikda — oddiy pastdan soyaga qaytamiz */
+  .pf-hero-shade--left {
+    background: linear-gradient(to top, rgba(28, 18, 12, 0.82) 0%, rgba(28, 18, 12, 0.62) 38%, rgba(28, 18, 12, 0) 72%);
+  }
   .pf-hero {
     height: 60vh;
     min-height: 460px;
