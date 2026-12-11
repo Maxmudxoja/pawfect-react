@@ -244,7 +244,7 @@ export interface PetPayload {
   petSpecies?: PetSpecies; // faqat yaratishda (backend update whitelist'ida yo'q)
   petBreed: string;
   petSize: PetSize;
-  petGender?: PetGender; // bo'sh bo'lsa yuborilmaydi: backend update'da null'ni rad etadi (enum validator)
+  petGender: PetGender | null; // null = "Not specified" (tahrirlashda jinsni tozalaydi; yaratishda yuborilmaydi)
   petNeutered: boolean;
   petBirthDate: string | null;
   petWeightKg: number | null;
@@ -256,7 +256,7 @@ export const toPetPayload = (values: PetFormValues, mode: "create" | "edit"): Pe
   ...(mode === "create" && values.petSpecies ? { petSpecies: values.petSpecies } : {}),
   petBreed: values.petBreed.trim(),
   petSize: values.petSize as PetSize,
-  ...(values.petGender ? { petGender: values.petGender } : {}),
+  petGender: values.petGender || null,
   petNeutered: values.petNeutered,
   petBirthDate: values.petBirthDate ? kstMidnightIso(values.petBirthDate) : null,
   petWeightKg: values.petWeightKg.trim() ? Number(values.petWeightKg) : null,

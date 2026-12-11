@@ -134,8 +134,13 @@ export default function PetDetail() {
       history.push("/pets");
     } catch (err: any) {
       console.log("Error, handleDelete: ", err);
-      // Backend rad etsa — uning xabari ko'rsatiladi; pet allaqachon yo'q bo'lsa (404) ro'yxatga qaytamiz.
-      toast.error(`Couldn't remove ${pet.petName}. ${getErrorMessage(err)}`);
+      // 409: kelgusi (BOOKED / CHECKED_IN) bronlari bor — backend xabari ko'rsatiladi, sahifada qolamiz.
+      // 404: pet allaqachon yo'q — ro'yxatga qaytamiz.
+      toast.error(
+        err?.response?.status === 409
+          ? getErrorMessage(err) // "This pet has upcoming bookings. Cancel them first."
+          : `Couldn't remove ${pet.petName}. ${getErrorMessage(err)}`,
+      );
       setDeleting(false);
       if (err?.response?.status === 404) history.push("/pets");
     }

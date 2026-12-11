@@ -334,10 +334,9 @@ export default function PetForm() {
               label="Gender"
               value={values.petGender}
               onChange={(e) => update("petGender", e.target.value as PetGender | "")}
-              // Backend tanlangan jinsni keyin "ko'rsatilmagan" ga qaytarmaydi — shu variant faqat bo'sh bo'lsa chiqadi.
               helperText=" "
             >
-              {!initial.petGender && <MenuItem value="">Not specified</MenuItem>}
+              <MenuItem value="">Not specified</MenuItem>
               {Object.values(PetGender).map((gender) => (
                 <MenuItem key={gender} value={gender}>
                   {GENDER_LABELS[gender]}
