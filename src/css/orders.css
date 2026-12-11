@@ -1,0 +1,190 @@
+/* ORDERS (/orders): status tab'lari, buyurtma kartochkasi, summalar va amallar.
+   Sahifa sarlavhasi, bo'sh holat va pager — css/components.css da. */
+
+.pf-orders-tabs {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-orders-tabs .MuiTab-root {
+  min-height: 48px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.pf-orders-tabs .MuiTab-root.Mui-selected {
+  color: var(--accent-text);
+}
+.pf-orders-tabs .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--action);
+}
+
+.pf-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pf-order {
+  gap: 16px;
+}
+.pf-order-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pf-order-title {
+  margin: 0;
+  font-size: 17px;
+}
+.pf-order-date {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+/* Status belgisi: admin'dagi status ranglari (fon / matn, hammasi >= 4.5:1). */
+.pf-status {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf-status--booked {
+  background: var(--booked-bg);
+  color: var(--booked-fg);
+}
+.pf-status--checked-in {
+  background: var(--checked-in-bg);
+  color: var(--checked-in-fg);
+}
+.pf-status--done {
+  background: var(--done-bg);
+  color: var(--done-fg);
+}
+.pf-status--off {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
+.pf-order-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.pf-order-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pf-order-thumb {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+}
+.pf-order-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-order-item-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pf-order-item-name a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf-order-item-name a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.pf-order-item-qty {
+  font-size: 13px;
+}
+.pf-order-item-total {
+  font-weight: 600;
+}
+
+.pf-order-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  min-width: 240px;
+}
+.pf-order-sum > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.pf-order-sum dt {
+  color: var(--text-muted);
+}
+.pf-order-sum dd {
+  margin: 0;
+}
+.pf-order-total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 17px;
+  font-weight: 600;
+}
+.pf-order-total dt {
+  color: var(--text);
+}
+
+.pf-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
+}
+.pf-order-demo {
+  margin: 0 auto 0 0;
+  font-size: 13px;
+}
+.pf-order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 599px) {
+  .pf-order-item {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .pf-order-thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .pf-order-sum {
+    min-width: 0;
+    width: 100%;
+  }
+  .pf-order-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pf-order-buttons {
+    flex-direction: column-reverse;
+  }
+  .pf-order-buttons .MuiButton-root {
+    width: 100%;
+  }
+}

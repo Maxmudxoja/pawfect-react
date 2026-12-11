@@ -32,7 +32,5 @@ export interface ProductsPageState {
 /** ORDERS PAGE*/
 
 export interface OrderPageState {
-  pausedOrders: Order[];
-  processOrders: Order[];
-  finishedOrders: Order[];
+  orders: Order[]; // faol tab (status) va sahifadagi buyurtmalar
 }

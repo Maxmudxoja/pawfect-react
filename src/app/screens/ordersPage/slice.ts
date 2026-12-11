@@ -1,30 +1,23 @@
-import { createSlice } from "@reduxjs/toolkit";
+// ORDERS PAGE SLICE: faol tab'dagi buyurtmalar (faqat ko'rinib turgan status yuklanadi).
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { OrderPageState } from "../../../lib/types/screen";
+import { Order } from "../../../lib/types/orders";
 
 const initialState: OrderPageState = {
-  pausedOrders: [],
-  processOrders: [],
-  finishedOrders: [],
+  orders: [],
 };
 
 const ordersPageSlice = createSlice({
   name: "ordersPage",
   initialState,
   reducers: {
-    setPausedOrders: (state, action) => {
-      state.pausedOrders = action.payload;
-    },
-    setProcessOrders: (state, action) => {
-      state.processOrders = action.payload;
-    },
-    setFinishedOrders: (state, action) => {
-      state.finishedOrders = action.payload;
+    setOrders: (state, action: PayloadAction<Order[]>) => {
+      state.orders = action.payload;
     },
   },
 });
 
-export const { setPausedOrders, setProcessOrders, setFinishedOrders } =
-  ordersPageSlice.actions;
+export const { setOrders } = ordersPageSlice.actions;
 
 const OrdersPageReducer = ordersPageSlice.reducer;
 
