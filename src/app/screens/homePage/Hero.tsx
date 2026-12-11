@@ -22,7 +22,7 @@ export default function Hero() {
             history in one place, and shop food, snacks and toys they love.
           </p>
           <div className="pf-hero-actions">
-            <Button component={Link} to="/services" variant="contained" size="large">
+            <Button component={Link} to="/book" variant="contained" size="large">
               Book grooming
             </Button>
             <Button component={Link} to="/products" variant="contained" color="secondary" size="large">

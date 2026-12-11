@@ -4,6 +4,7 @@ import { Route, Switch } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import OrdersPage from "./screens/ordersPage";
 import PetsPage from "./screens/petsPage";
+import ServicesPage from "./screens/servicesPage";
 import ProductsPage from "./screens/productsPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
@@ -59,6 +60,9 @@ function App() {
         <Switch>
           <Route path="/products">
             <ProductsPage onAdd={onAdd} />
+          </Route>
+          <Route path="/services">
+            <ServicesPage />
           </Route>
           <Route path="/pets">
             <PetsPage />

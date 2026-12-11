@@ -12,6 +12,7 @@ export interface AppRootState {
   productsPage: ProductsPageState;
   ordersPage: OrderPageState;
   petsPage: PetsPageState;
+  servicesPage: ServicesPageState;
 }
 
 /** HOMEPAGE*/
@@ -43,3 +44,10 @@ export interface PetsPageState {
   pets: Pet[]; //            /pets ro'yxati
   chosenPet: Pet | null; //  /pets/:id va tahrirlash
 }
+
+/** SERVICES PAGE */
+
+export interface ServicesPageState {
+  services: Service[];
+}
+

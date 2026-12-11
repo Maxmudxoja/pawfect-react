@@ -5,6 +5,7 @@ import reduxLogger from "redux-logger";
 import ProductPageReducer from "./screens/productsPage/slice";
 import OrdersPageReducer from "./screens/ordersPage/slice";
 import PetsPageReducer from "./screens/petsPage/slice";
+import ServicesPageReducer from "./screens/servicesPage/slice";
 
 export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
@@ -15,6 +16,7 @@ export const store = configureStore({
     productsPage: ProductPageReducer,
     ordersPage: OrdersPageReducer,
     petsPage: PetsPageReducer,
+    servicesPage: ServicesPageReducer,
   },
 });
 

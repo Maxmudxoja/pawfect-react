@@ -1,6 +1,6 @@
 // PET SAHIFASI (/pets/:petId): asosiy ma'lumot, vaksinalar (user qo'sha oladi — backend /pet/vaccination/add),
 // "Notes from the shop" (petCareNotes — faqat salon yozadi, bu yerda faqat o'qiladi; bo'sh bo'lsa bo'lim yo'q),
-// tahrirlash, o'chirish (tasdiqlash bilan, soft delete) va "Book grooming" (F5 dagi /services?petId=...).
+// tahrirlash, o'chirish (tasdiqlash bilan, soft delete) va "Book grooming" (/book?petId=... — pet oldindan tanlanadi).
 import React, { FormEvent, useEffect, useRef, useState } from "react";
 import { Button, Container, Skeleton, TextField } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -205,7 +205,7 @@ export default function PetDetail() {
               <Button
                 variant="contained"
                 component={Link}
-                to={`/services?petId=${encodeURIComponent(pet._id)}`}
+                to={`/book?petId=${encodeURIComponent(pet._id)}`}
                 startIcon={<ContentCut />}
               >
                 Book grooming for {pet.petName}

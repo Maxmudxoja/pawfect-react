@@ -47,8 +47,10 @@ interface NavItem {
 // Yangi bo'limlar (Grooming, My pets, Bookings) o'z bosqichlarida (F4, F5) qo'shiladi.
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", exact: true },
+  { to: "/services", label: "Grooming" },
   { to: "/products", label: "Shop" },
   { to: "/pets", label: "My pets", authOnly: true },
+  { to: "/bookings", label: "Bookings", authOnly: true },
   { to: "/orders", label: "Orders", authOnly: true },
   { to: "/help", label: "Help" },
 ];

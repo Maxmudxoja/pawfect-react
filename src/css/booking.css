@@ -1,0 +1,91 @@
+/* GROOMING: xizmatlar sahifasi (/services), bron qadamlari (/book) va mening bronlarim (/bookings).
+   Umumiy grid, kartochka, chip, sahifa sarlavhasi, bo'sh holat va pager — css/components.css da. */
+
+/* "Login kerak" holati (components/loginRequired). */
+.pf-login-required-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ============ XIZMATLAR (/services) ============ */
+.pf-service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-service-item {
+  gap: 4px;
+}
+.pf-service-item-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.pf-service-item-ko {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 14px;
+}
+.pf-service-item-desc {
+  margin: 6px 0 0;
+}
+.pf-service-item-book {
+  align-self: flex-start;
+  margin-top: 16px !important;
+}
+
+.pf-price-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+.pf-price-table th,
+.pf-price-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.pf-price-table thead th {
+  padding-top: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.pf-price-table tbody th {
+  font-weight: 600;
+}
+.pf-price-table td {
+  font-variant-numeric: tabular-nums;
+}
+.pf-price-table-hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-service-item {
+    animation: pf-booking-in 0.4s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  @keyframes pf-booking-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  .pf-service-grid {
+    grid-template-columns: 1fr;
+  }
+}

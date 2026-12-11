@@ -1,5 +1,5 @@
 // GROOMING SERVICES: /service/all dan 4 ta xizmat. Nom koreyscha + inglizcha, "from ₩" eng arzon o'lcham narxi,
-// davomiylik oralig'i; "Book" -> /services (bron oqimi F5 da).
+// davomiylik oralig'i; "Book" -> /book?serviceId=... (xizmat oldindan tanlanadi).
 import React, { CSSProperties } from "react";
 import { Button, Skeleton } from "@mui/material";
 import { Link } from "react-router-dom";
@@ -90,7 +90,7 @@ export default function ServicesSection({ status }: { status: LoadStatus }) {
                 )}
                 <Button
                   component={Link}
-                  to="/services"
+                  to={`/book?serviceId=${encodeURIComponent(service._id)}`}
                   variant="contained"
                   color="secondary"
                   fullWidth
