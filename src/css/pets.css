@@ -172,3 +172,110 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ FORMA (/pets/new, /pets/:id/edit) ============ */
+.pf-card.pf-pet-form {
+  gap: 24px;
+  padding: 28px;
+}
+
+.pf-pet-form-photo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.pf-pet-form-preview {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.pf-pet-form-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-field-help {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.pf-field-help.is-error {
+  color: var(--danger-fg);
+}
+
+.pf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 8px;
+}
+.pf-form-wide {
+  grid-column: 1 / -1;
+}
+
+/* Radio tanlovlari: chegarali "pill" / kartochkalar. */
+.pf-choice-row {
+  gap: 10px;
+  margin-top: 8px;
+}
+.pf-choice {
+  margin: 0;
+  padding: 2px 14px 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.pf-choice:has(.Mui-checked) {
+  border-color: var(--action);
+  background: #fff7f3;
+}
+.pf-choice-row--cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf-choice--card {
+  align-items: center;
+  padding: 8px 12px 8px 4px;
+}
+.pf-choice-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.pf-choice-title {
+  font-weight: 600;
+}
+.pf-choice-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.pf-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 599px) {
+  .pf-card.pf-pet-form {
+    padding: 20px 16px;
+  }
+  .pf-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-choice-row--cards {
+    grid-template-columns: 1fr;
+  }
+  .pf-pet-form-preview {
+    width: 88px;
+    height: 88px;
+  }
+  .pf-form-actions {
+    flex-direction: column-reverse;
+  }
+}

@@ -157,6 +157,32 @@
   margin: 6px 0 0;
 }
 
+/* Breadcrumb (Shop / Toy / ..., My pets / Bori / ...). */
+.pf-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pf-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--text-muted);
+}
+.pf-breadcrumb a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.pf-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.pf-breadcrumb [aria-current="page"] {
+  color: var(--text-muted);
+}
+
 /* "See all →" kabi bo'lim havolasi. */
 .pf-section-link {
   flex: none;
