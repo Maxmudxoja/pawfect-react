@@ -28,38 +28,13 @@ export interface Pet {
   updatedAt: string;
 }
 
-// POST /pet/create (multipart). ownerId yuborilmaydi — server login bo'lgan userdan oladi.
-export interface PetInput {
-  petName: string;
-  petSpecies: PetSpecies;
-  petBreed?: string;
-  petSize: PetSize;
-  petGender?: PetGender;
-  petNeutered?: boolean;
-  petBirthDate?: string; // "YYYY-MM-DD"
-  petWeightKg?: number;
-  petAllergies?: string[];
-  petImage?: File;
-}
-
-// POST /pet/update (multipart). petCareNotes, petVaccinations bu yerda yo'q.
-export interface PetUpdateInput {
-  _id: string;
-  petName?: string;
-  petBreed?: string;
-  petSize?: PetSize;
-  petGender?: PetGender;
-  petNeutered?: boolean;
-  petBirthDate?: string;
-  petWeightKg?: number;
-  petAllergies?: string[];
-  petImage?: File;
-}
+// POST /pet/create va /pet/update maydonlari: lib/pets.ts dagi PetPayload (backend whitelist'i bilan bir xil).
+// petCareNotes va petVaccinations u yerda yo'q — notes'ni faqat salon yozadi, vaksina alohida endpoint orqali qo'shiladi.
 
 // POST /pet/vaccination/add body.
 export interface VaccinationInput {
   petId: string;
   vaccineName: string;
-  vaccinatedAt: string; // "YYYY-MM-DD", kelajakda bo'lmasin
-  nextDueAt?: string; // vaccinatedAt dan keyin
+  vaccinatedAt: string; // ISO (KST yarim tuni), kelajakda bo'lmasin
+  nextDueAt?: string; //   ISO, vaccinatedAt dan keyin
 }
