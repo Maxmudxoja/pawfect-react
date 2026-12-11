@@ -27,7 +27,6 @@ export function Settings() {
       memberPhone: authMember?.memberPhone,
       memberAddress: authMember?.memberAddress,
       memberDesc: authMember?.memberDesc,
-      memberImage: authMember?.memberImage,
     },
   );
 

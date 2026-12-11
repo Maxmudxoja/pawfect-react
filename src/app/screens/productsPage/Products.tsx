@@ -16,7 +16,11 @@ import { createSelector } from "reselect";
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { retrieveProduct } from "./selector";
 import ProductService from "../../services/ProductServices";
-import { ProductCollection } from "../../../lib/enums/product_enum";
+import {
+  ProductCollection,
+  ProductSortField,
+} from "../../../lib/enums/product_enum";
+import { productTag } from "../../../lib/format";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
@@ -46,7 +50,7 @@ export default function Products(props: ProductsProps) {
     page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.FOOD,
     search: "",
   });
 
@@ -76,7 +80,7 @@ export default function Products(props: ProductsProps) {
     setProductSearch({ ...productSearch });
   };
 
-  const searchOrderHandler = (order: string) => {
+  const searchOrderHandler = (order: ProductSortField) => {
     productSearch.page = 1;
     productSearch.order = order;
     setProductSearch({ ...productSearch });
@@ -169,73 +173,27 @@ export default function Products(props: ProductsProps) {
           {/* CATEGORIES + PRODUCTS */}
           <Stack className={"list-category-section"}>
             <Stack className={"product-category"}>
-              <Button
-                variant={"contained"}
-                color={
-                  productSearch.productCollection === ProductCollection.DISH
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchCollectionHandler(ProductCollection.DISH)}
-              >
-                Dish
-              </Button>
-              <Button
-                variant={"contained"}
-                color={
-                  productSearch.productCollection === ProductCollection.SALAD
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchCollectionHandler(ProductCollection.SALAD)}
-              >
-                Salad
-              </Button>
-              <Button
-                variant={"contained"}
-                color={
-                  productSearch.productCollection === ProductCollection.DRINK
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchCollectionHandler(ProductCollection.DRINK)}
-              >
-                Drink
-              </Button>
-              <Button
-                variant={"contained"}
-                color={
-                  productSearch.productCollection === ProductCollection.DESSERT
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() =>
-                  searchCollectionHandler(ProductCollection.DESSERT)
-                }
-              >
-                Desert
-              </Button>
-              <Button
-                variant={"contained"}
-                color={
-                  productSearch.productCollection === ProductCollection.OTHER
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchCollectionHandler(ProductCollection.OTHER)}
-              >
-                Other
-              </Button>
+              {Object.values(ProductCollection).map((collection) => (
+                <Button
+                  key={collection}
+                  variant={"contained"}
+                  color={
+                    productSearch.productCollection === collection
+                      ? "primary"
+                      : "secondary"
+                  }
+                  onClick={() => searchCollectionHandler(collection)}
+                >
+                  {collection}
+                </Button>
+              ))}
             </Stack>
 
             <Stack className={"product-wrapper"}>
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === ProductCollection.DRINK
-                      ? product.productVolume + " litr"
-                      : product.productSize + " size";
+                  const sizeVolume = productTag(product);
                   return (
                     <Stack
                       key={product._id}

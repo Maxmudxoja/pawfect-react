@@ -17,7 +17,6 @@ import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
 import { useHistory } from "react-router-dom";
 import { serverApi } from "../../../lib/config";
-import { MemberType } from "../../../lib/enums/member_enum";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
@@ -108,11 +107,7 @@ export default function OrdersPage() {
                 />
                 <div className={"order-user-icon-box"}>
                   <img
-                    src={
-                      authMember?.memberType === MemberType.RESTAURANT
-                        ? "/icons/restaurant.svg"
-                        : "/icons/user-badge.svg"
-                    }
+                    src={"/icons/user-badge.svg"}
                     className={"order-user-prof-img"}
                     alt={"badge"}
                   />

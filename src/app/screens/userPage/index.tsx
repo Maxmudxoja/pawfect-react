@@ -8,7 +8,6 @@ import "../../../css/userPage.css";
 import { useHistory } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
-import { MemberType } from "../../../lib/enums/member_enum";
 
 export default function UserPage() {
   const history = useHistory();
@@ -47,11 +46,7 @@ export default function UserPage() {
                   />
                   <div className={"order-user-icon-box"}>
                     <img
-                      src={
-                        authMember?.memberType === MemberType.RESTAURANT
-                          ? "/icons/restaurant.svg"
-                          : "/icons/user-badge.svg"
-                      }
+                      src={"/icons/user-badge.svg"}
                     />
                   </div>
                 </div>
