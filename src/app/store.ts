@@ -6,6 +6,7 @@ import ProductPageReducer from "./screens/productsPage/slice";
 import OrdersPageReducer from "./screens/ordersPage/slice";
 import PetsPageReducer from "./screens/petsPage/slice";
 import ServicesPageReducer from "./screens/servicesPage/slice";
+import BookingsPageReducer from "./screens/bookingsPage/slice";
 
 export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
@@ -17,6 +18,7 @@ export const store = configureStore({
     ordersPage: OrdersPageReducer,
     petsPage: PetsPageReducer,
     servicesPage: ServicesPageReducer,
+    bookingsPage: BookingsPageReducer,
   },
 });
 

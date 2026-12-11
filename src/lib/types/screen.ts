@@ -1,5 +1,6 @@
 /** REACT APP STATE */
 
+import { Booking } from "./booking";
 import { Member } from "./member";
 import { Order } from "./orders";
 import { Pet } from "./pet";
@@ -13,6 +14,7 @@ export interface AppRootState {
   ordersPage: OrderPageState;
   petsPage: PetsPageState;
   servicesPage: ServicesPageState;
+  bookingsPage: BookingsPageState;
 }
 
 /** HOMEPAGE*/
@@ -51,3 +53,9 @@ export interface ServicesPageState {
   services: Service[];
 }
 
+
+/** BOOKINGS PAGE */
+
+export interface BookingsPageState {
+  bookings: Booking[]; // faol tab va sahifadagi bronlar (bir nechta status birlashtirilgan)
+}

@@ -82,6 +82,12 @@ export const formatDayKey = (key: string): string => {
   return `${WEEKDAYS[weekdayOfKey(key)]}, ${MONTHS[m - 1]} ${d}`;
 };
 
+// ISO vaqt -> "Sat, Dec 12, 2026" (KST) — bron kartochkasi uchun (o'tgan bronlar boshqa yilda bo'lishi mumkin).
+export const formatBookingDate = (iso: string): string => {
+  const key = kstDateKey(new Date(iso));
+  return `${formatDayKey(key)}, ${key.slice(0, 4)}`;
+};
+
 /** VAQTLAR */
 
 const kstHourMinute = (iso: string): { hour: number; minute: number } => {
@@ -252,6 +258,26 @@ export const BOOKING_TAB_DIRECTION: Record<BookingTab, 1 | -1> = { upcoming: 1, 
 
 export const parseBookingTab = (value: string | null): BookingTab =>
   value === "past" || value === "cancelled" ? value : "upcoming";
+
+// /bookings?tab=past&page=2 — tab va sahifa URL'da (Back ishlaydi).
+export interface BookingsQuery {
+  tab: BookingTab;
+  page: number;
+}
+
+export const parseBookingsQuery = (search: string): BookingsQuery => {
+  const params = new URLSearchParams(search);
+  const page = Number(params.get("page"));
+  return { tab: parseBookingTab(params.get("tab")), page: Number.isInteger(page) && page > 0 ? page : 1 };
+};
+
+export const buildBookingsQuery = ({ tab, page }: BookingsQuery): string => {
+  const params = new URLSearchParams();
+  if (tab !== "upcoming") params.set("tab", tab);
+  if (page > 1) params.set("page", String(page));
+  const search = params.toString();
+  return search ? `?${search}` : "";
+};
 
 // Backend /booking/my bitta status bilan filtrlaydi. Bir tab'da bir nechta status bo'lsa, har biridan kamida
 // page*size+1 ta olib (lists), shu yerda birlashtiramiz: saralash -> kerakli sahifa -> keyingisi bormi.

@@ -11,6 +11,9 @@ import {
   bookingDays,
   bookingTabOf,
   buildBookQuery,
+  buildBookingsQuery,
+  formatBookingDate,
+  parseBookingsQuery,
   cancelState,
   changeSelection,
   firstIncompleteStep,
@@ -175,5 +178,19 @@ describe("my bookings tabs", () => {
     expect(cancelState({ bookingStatus: BookingStatus.CHECKED_IN, startAt: "2026-12-16T10:00:00+09:00" }, now)).toBe(
       "notAllowed",
     );
+  });
+
+  it("keeps tab and page in the URL", () => {
+    expect(parseBookingsQuery("")).toEqual({ tab: "upcoming", page: 1 });
+    expect(parseBookingsQuery("?tab=past&page=3")).toEqual({ tab: "past", page: 3 });
+    expect(parseBookingsQuery("?tab=PENDING&page=-2")).toEqual({ tab: "upcoming", page: 1 });
+    expect(buildBookingsQuery({ tab: "upcoming", page: 1 })).toBe("");
+    expect(buildBookingsQuery({ tab: "cancelled", page: 2 })).toBe("?tab=cancelled&page=2");
+  });
+
+  it("formats the booking day in KST with the year", () => {
+    expect(formatBookingDate("2026-12-12T10:00:00+09:00")).toBe("Sat, Dec 12, 2026");
+    // UTC'da hali 31-dekabr, KST'da esa 1-yanvar
+    expect(formatBookingDate("2026-12-31T16:30:00Z")).toBe("Fri, Jan 1, 2027");
   });
 });
