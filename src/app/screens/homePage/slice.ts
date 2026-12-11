@@ -1,9 +1,15 @@
-import { createSlice } from "@reduxjs/toolkit";
+// HOME PAGE SLICE: bosh sahifa ma'lumotlari (mahsulotlar, xizmatlar, groomer'lar, top userlar).
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { HomePageState } from "../../../lib/types/screen";
+import { Product } from "../../../lib/types/product";
+import { Groomer, Service } from "../../../lib/types/service";
+import { Member } from "../../../lib/types/member";
 
 const initialState: HomePageState = {
-  popularDishes: [],
-  newDishes: [],
+  popularProducts: [],
+  newProducts: [],
+  services: [],
+  groomers: [],
   topUsers: [],
 };
 
@@ -11,20 +17,31 @@ const homePageSlice = createSlice({
   name: "homePage",
   initialState,
   reducers: {
-    setPopularDishes: (state, action) => {
-      state.popularDishes = action.payload;
+    setPopularProducts: (state, action: PayloadAction<Product[]>) => {
+      state.popularProducts = action.payload;
     },
-    setNewDishes: (state, action) => {
-      state.newDishes = action.payload;
+    setNewProducts: (state, action: PayloadAction<Product[]>) => {
+      state.newProducts = action.payload;
     },
-    setTopUsers: (state, action) => {
+    setServices: (state, action: PayloadAction<Service[]>) => {
+      state.services = action.payload;
+    },
+    setGroomers: (state, action: PayloadAction<Groomer[]>) => {
+      state.groomers = action.payload;
+    },
+    setTopUsers: (state, action: PayloadAction<Member[]>) => {
       state.topUsers = action.payload;
     },
   },
 });
 
-export const { setPopularDishes, setNewDishes, setTopUsers } =
-  homePageSlice.actions;
+export const {
+  setPopularProducts,
+  setNewProducts,
+  setServices,
+  setGroomers,
+  setTopUsers,
+} = homePageSlice.actions;
 
 const HomePageReducer = homePageSlice.reducer;
 

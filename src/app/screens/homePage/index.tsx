@@ -1,76 +1,67 @@
-import React, { useEffect } from "react";
-import ActiveUsers from "./ActiveUsers";
-import Advertisement from "./Advertisement";
-import NewDishes from "./NewDishes";
-import PopularDishes from "./PopularDishes";
-import Statistics from "./Statistics";
-import Events from "./Events";
-import { useDispatch, useSelector } from "react-redux";
+// HOME PAGE: bosh sahifa. Burak formati: actionDispatch + useEffect'da Service chaqiruvlari -> Redux slice.
+// Har bo'limning yuklanish holati (loading / ready / error) shu yerda saqlanadi va bo'limga beriladi.
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
-import { Product } from "../../../lib/types/product";
-import ProductService from "../../services/ProductServices";
-import MemberService from "../../services/MemberService";
-import { Member } from "../../../lib/types/member";
+import Hero from "./Hero";
+import ServicesSection from "./ServicesSection";
+import GroomersSection from "./GroomersSection";
+import { setGroomers, setServices } from "./slice";
+import ServiceService from "../../services/ServiceService";
+import GroomerService from "../../services/GroomerService";
+import { Groomer, Service } from "../../../lib/types/service";
+import { LoadStatus } from "../../../lib/types/common";
 import "../../../css/home.css";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
-  setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
-  setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
-  setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
+  setServices: (data: Service[]) => dispatch(setServices(data)),
+  setGroomers: (data: Groomer[]) => dispatch(setGroomers(data)),
 });
 
+type SectionKey = "services" | "groomers";
+
 export default function HomePage() {
-  //Selector : Get Data from Redux Store
-  const { setPopularDishes, setNewDishes, setTopUsers } =
-    actionDispatch(useDispatch());
+  const { setServices, setGroomers } = actionDispatch(useDispatch());
+  const [status, setStatus] = useState<Record<SectionKey, LoadStatus>>({
+    services: "loading",
+    groomers: "loading",
+  });
 
   useEffect(() => {
-    // Backend server data fetch=>Data
+    let active = true;
+    const done = (key: SectionKey, value: LoadStatus) => {
+      if (active) setStatus((prev) => ({ ...prev, [key]: value }));
+    };
 
-    const product = new ProductService();
-
-    product
-      .getProducts({
-        page: 1,
-        limit: 4,
-        order: "productViews",
-      })
+    new ServiceService()
+      .getServices()
       .then((data) => {
-        setPopularDishes(data);
+        setServices(data);
+        done("services", "ready");
       })
-      .catch((err) => console.log(err));
+      .catch(() => done("services", "error"));
 
-    product
-      .getProducts({
-        page: 1,
-        limit: 4,
-        order: "createdAt",
-      })
+    new GroomerService()
+      .getGroomers()
       .then((data) => {
-        setNewDishes(data);
+        setGroomers(data);
+        done("groomers", "ready");
       })
-      .catch((err) => console.log(err));
+      .catch(() => done("groomers", "error"));
 
-    const member = new MemberService();
-
-    member
-      .getTopUsers()
-      .then((data) => {
-        setTopUsers(data);
-      })
-      .catch((err) => console.log(err));
+    return () => {
+      active = false;
+    };
+    // actionDispatch har renderda yangi obyekt beradi — ma'lumot faqat sahifa ochilganda bir marta yuklanadi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <div className={"homepage"}>
-      <Statistics />
-      <PopularDishes />
-      <NewDishes />
-      <Advertisement />
-      <ActiveUsers />
-      <Events />
+    <div className="pf-home">
+      <Hero />
+      <ServicesSection status={status.services} />
+      <GroomersSection status={status.groomers} />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { Member } from "./member";
 import { Order } from "./orders";
 import { Product } from "./product";
+import { Groomer, Service } from "./service";
 
 /** REACT APP STATE*/
 export interface AppRootState {
@@ -13,8 +14,10 @@ export interface AppRootState {
 
 /** HOMEPAGE*/
 export interface HomePageState {
-  popularDishes: Product[];
-  newDishes: Product[];
+  popularProducts: Product[]; // Burak: popularDishes
+  newProducts: Product[]; //     Burak: newDishes
+  services: Service[];
+  groomers: Groomer[];
   topUsers: Member[];
 }
 

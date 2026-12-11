@@ -1,504 +1,306 @@
-.homepage {
-  width: 100%;
-  height: auto;
+/* BOSH SAHIFA (screens/homePage). Tokenlar css/index.css da. Breakpoint'lar: 1200 / 900 / 600 px. */
+
+/* ============ HERO ============ */
+.pf-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
 }
 
-/**Statistics **/
-
-.homepage .static-frame {
-  width: 100%;
-  height: 236px;
-  background-color: #343434;
-}
-
-.homepage .static-frame .info {
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.pf-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
+  gap: 40px;
+  padding-top: 88px; /* panja izlari shu bo'shliqda yuradi — matnga tegmaydi */
+  padding-bottom: 56px;
 }
 
-.homepage .static-frame .static-box {
-  width: 200px;
-  height: 116px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.pf-hero-title {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.homepage .static-frame .static-box .static-num {
-  text-align: center;
-  font-family: Poppins;
-  font-size: 54px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 80px;
-  color: #d7b686;
-}
-
-.homepage .static-frame .static-box .static-text {
-  text-align: center;
-  font-family: Poppins;
+.pf-hero-ko {
+  margin: 10px 0 0;
   font-size: 20px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 30px;
-  color: #d7b586;
-}
-
-/** Popular Dishes **/
-
-.homepage .popular-dishes-frame {
-  width: 100%;
-  height: 580px;
-  display: flex;
-  background: #f8f8f8;
-}
-
-.homepage .popular-dishes-frame .popular-section {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .popular-dishes-frame .popular-section .category-title {
-  text-align: center;
-  font-family: "Roboto Serif";
-  font-size: 36px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
-  letter-spacing: 1.44px;
-  color: #000;
+  color: var(--accent-text);
 }
 
-.homepage .popular-dishes-frame .popular-section .cards-frame {
-  width: 100%;
-  margin-top: 43px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .popular-dishes-frame .cards-frame .card {
-  min-height: 430px;
-  min-width: 300px;
-  cursor: pointer;
-}
-
-.homepage .popular-dishes-frame .cards-frame .card .card-cover {
-  background:
-    linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 200px),
-    linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 300px);
-}
-
-.homepage .popular-dishes-frame .no-data {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-/** New Products **/
-
-.homepage .new-products-frame {
-  width: 100%;
-  height: 605px;
-  background: #f8f8ff;
-  display: flex;
-}
-
-.homepage .main {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .new-products-frame .category-title {
-  font-family: "Roboto Serif";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-}
-
-.homepage .new-products-frame .main .cards-frame {
-  width: 100%;
-  display: flex;
-  margin: 47px 2px 2px 2px;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .new-products-frame .main .card {
-  height: 335px;
-  width: 290px;
-  cursor: pointer;
-}
-
-.homepage .new-products-frame .product-sale {
-  position: absolute;
-  margin-top: 10px;
-  z-index: 100;
-  width: 90px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 21px;
-  color: #f8f8ff;
-}
-
-.homepage .new-products-frame .product-detail {
-  width: auto;
-  height: 49%;
-  display: flex;
-  justify-content: center;
-  margin-top: -12px;
-  border-top: 1px solid;
-  border-color: #f8f8ff;
-  background-color: #fafbfb;
-}
-
-.homepage .new-products-frame .product-detail .info {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.homepage .new-products-frame .product-detail .title {
-  width: 65px;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .product-detail .price {
-  margin-left: 10px;
-  width: 20px;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .product-detail .divider {
-  margin: 0 10px 0 10px;
-  width: 2px;
-  background-color: #d9d9d9;
-}
-
-.homepage .new-products-frame .product-detail .views {
-  display: flex;
-  align-items: center;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .no-data {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-/** Advertisement **/
-
-.homepage .ads-restaurant-frame {
-  width: 100%;
-  height: 693px;
-  display: flex;
-  overflow: hidden;
-  transform: perspective(0px);
-  box-shadow: -3px 0px 20px 14px #34343480;
-}
-
-.homepage .ads-restaurant-frame .ads-video {
-  width: 100%;
-  background: #0c0e12;
-  display: flex;
-  box-shadow: 0px -8px 90px rgb(215 215 255);
-  transform: scale(1.5);
-  overflow: hidden;
-}
-
-/** Active Users **/
-
-.homepage .active-users-frame {
-  width: 100%;
-  height: 410px;
-  display: flex;
-  background: #f8f8ff;
-}
-
-.homepage .active-users-frame .main {
-  margin-top: 70px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .active-users-frame .category-title {
-  font-style: normal;
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 36px;
-  color: #343434;
-}
-
-.homepage .active-users-frame .cards-frame {
-  width: 100%;
-  margin-top: 38px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 10px;
-}
-
-.homepage .active-users-frame .card {
-  --Card-padding: 0px;
-  width: 226px;
-  gap: 0;
-  border: none;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #ffffff;
-  cursor: pointer;
-}
-
-.homepage .active-users-frame .member-nickname {
-  height: 22px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  color: #000000;
-}
-
-.homepage .active-users-frame .no-data {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-/** EVENTS **/
-
-.homepage .events-frame {
-  width: 100%;
-  height: 745px;
-  background: #f8f8ff;
-  display: flex;
-}
-
-.homepage .events-frame .category-title {
-  font-family: "Roboto Serif";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-  padding-top: 20px;
-}
-
-.homepage .events-frame .events-main {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.homepage .events-frame .events-main .events-text {
-  width: auto;
-  height: 70px;
-  margin-bottom: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.homepage .events-frame .events-main .prev-next-frame {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 250px;
-  margin: 40px 0 40px 0;
-  height: 25px;
-}
-
-.homepage .events-frame .dot-frame-pagination {
-  position: relative;
-  width: auto;
-  display: flex;
-}
-
-.homepage .events-frame .events-main .events-info {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .events-frame .events-info .events-info-frame {
-  position: relative;
-  width: 500px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .events-frame .events-img {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  border-radius: 10px;
-  background-size: cover;
-}
-
-.homepage .events-frame .events-desc {
-  position: absolute;
-  margin-bottom: 7px;
-  padding: 10px;
-  display: flex;
-  width: 90%;
-  height: auto;
-  bottom: 5px;
-  background: #f8f8ff;
-  box-shadow: 0px 40px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
-}
-
-.homepage .events-frame .events-desc .events-bott {
-  width: 97%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.homepage .events-frame .events-desc .events-bott .bott-left {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.homepage .events-frame .bott-left .event-title-speaker {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .events-frame .event-title-speaker .event-organizator {
-  display: flex;
-  align-items: center;
-}
-
-.homepage .events-frame .event-title-speaker .event-organizator img {
-  width: 20px;
-  margin-right: 10px;
-}
-
-.homepage .events-frame .event-organizator .spec-text-author {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  line-height: 34px;
-  color: #140342;
-}
-
-.homepage .events-frame .bott-left .text-desc {
-  margin-top: 10px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
+.pf-hero-lead {
+  margin: 20px 0 0;
+  max-width: 520px;
   font-size: 17px;
-  line-height: 26px;
-  color: #4f547b;
+  color: var(--text-muted);
 }
 
-.homepage .events-frame .bott-left .bott-info {
-  margin-top: 10px;
+.pf-hero-actions {
   display: flex;
-  justify-content: flex-end;
-  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.pf-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+.pf-hero-art {
   width: 100%;
-  height: 16px;
+  max-width: 480px;
+  height: auto;
 }
 
-.homepage .events-frame .bott-info .bott-info-main {
-  margin-left: 10px;
+/* Panja izlari (PawTrail): faqat hero'ning yuqori chetida. */
+.pf-paw-trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pf-paw-print {
+  position: absolute;
+  width: 22px;
+  height: 20px;
+  fill: var(--primary);
+  opacity: 0.14;
+  transform: translate(-50%, -50%) rotate(var(--rot, 90deg));
+}
+
+/* ============ BO'LIMLAR ============ */
+.pf-section {
+  padding: 72px 0;
+}
+.pf-section--cream {
+  background: var(--sidebar);
+}
+
+.pf-section-head {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  flex-direction: row;
-  width: auto;
-  height: 100%;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.pf-section-ko {
+  margin: 0 0 4px;
   font-size: 14px;
-  line-height: 16px;
-  color: #4f547b;
+  font-weight: 600;
+  color: var(--accent-text);
 }
 
-.homepage .events-frame .bott-info .bott-info-main img {
-  margin-right: 10px;
+.pf-section-title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.02em;
 }
 
-.homepage .events-frame .swiper-wrapper {
-  display: flex;
-  flex-direction: row;
+.pf-section-sub {
+  margin: 6px 0 0;
+  max-width: 560px;
 }
 
-.homepage .events-frame .swiper-pagination-bullet {
-  margin-right: 5px;
-  width: 8px;
-  height: 8px;
+.pf-section-link {
+  flex: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf-section-link:hover {
+  text-decoration: underline;
+}
+
+.pf-section-empty {
+  margin: 0;
+  padding: 32px;
   text-align: center;
-  opacity: 1;
-  background: #f8f8ff;
-  border-radius: 50%;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
 }
 
-.homepage .events-frame .swiper-pagination-bullet-active {
-  background: #343434;
-  border-radius: 50%;
+/* ============ GRID VA KARTOCHKALAR ============ */
+.pf-grid {
+  display: grid;
+  gap: 20px;
+}
+.pf-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pf-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.pf-card-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.pf-card-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.pf-chip {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--booked-fg);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Xizmat kartochkasi */
+.pf-service-card {
+  min-height: 280px;
+}
+.pf-service-ko {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.pf-service-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.pf-service-meta dd {
+  margin: 0;
+}
+.pf-service-price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Groomer kartochkasi */
+.pf-groomer-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+.pf-groomer-body {
+  min-width: 0;
+}
+.pf-groomer-hours {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============ ANIMATSIYALAR (faqat harakat cheklanmagan bo'lsa) ============ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Panja izlari navbat bilan paydo bo'lib so'nadi. Har iz bir xil sikl uzunligida (--n ta iz * 0.26s + 3s),
+     faqat boshlanishi --i ga qarab siljiydi — shuning uchun keyingi aylanish hammasi uchun birga boshlanadi. */
+  .pf-paw-print {
+    opacity: 0;
+    animation: pf-paw-walk calc(var(--n) * 0.26s + 3s) ease-out infinite;
+    animation-delay: calc(var(--i) * 0.26s + 0.6s);
+  }
+
+  /* Bo'lim kartochkalari: ekranga kirganda (useReveal) navbat bilan suzib chiqadi. */
+  .pf-reveal .pf-reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .pf-reveal.is-visible .pf-reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pf-paw-walk {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.3;
+  }
+  22% {
+    opacity: 0.3;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============ RESPONSIV ============ */
+@media (max-width: 1199px) {
+  .pf-grid--3,
+  .pf-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-hero-title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 899px) {
+  .pf-hero-inner {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+    text-align: center;
+  }
+  .pf-hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .pf-hero-actions {
+    justify-content: center;
+  }
+  .pf-hero-art {
+    max-width: 380px;
+  }
+  .pf-paw-trail {
+    display: none;
+  }
+  .pf-section {
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-hero-title {
+    font-size: 34px;
+  }
+  .pf-hero-ko {
+    font-size: 17px;
+  }
+  .pf-grid--4,
+  .pf-grid--3 {
+    grid-template-columns: 1fr;
+  }
+  .pf-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pf-section-title {
+    font-size: 24px;
+  }
 }
