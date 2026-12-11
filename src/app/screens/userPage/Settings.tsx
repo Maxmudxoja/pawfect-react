@@ -5,10 +5,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { useState } from "react";
 import { MemberUpdateInput } from "../../../lib/types/member";
 import { T } from "../../../lib/types/common";
-import {
-  sweetErrorHandling,
-  sweetTopSmallSuccessAlert,
-} from "../../../lib/sweetAlert";
+import { toast } from "../../../lib/feedback";
 import { Messages, serverApi } from "../../../lib/config";
 import MemberService from "../../services/MemberService";
 
@@ -69,10 +66,10 @@ export function Settings() {
       const result = await member.updateMember(memberUpdateInput);
       setAuthMember(result);
 
-      await sweetTopSmallSuccessAlert("Modifes Successfully! ", 700);
+      toast.success("Profile updated.");
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      toast.error(err);
     }
   };
 
@@ -80,10 +77,10 @@ export function Settings() {
     const file = e.target.files[0];
     console.log("file: ", file);
     const fileType = file.type,
-      validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
+      validateImageTypes = ["image/jpg", "image/jpeg", "image/png", "image/webp"];
 
     if (!validateImageTypes.includes(fileType)) {
-      sweetErrorHandling(Messages.error5).then();
+      toast.error(Messages.error5);
     } else {
       if (file) {
         memberUpdateInput.memberImage = file;
@@ -99,7 +96,7 @@ export function Settings() {
         <img src={memberImage} className={"mb-image"} />
         <div className={"media-change-box"}>
           <span>Upload image</span>
-          <p>JPG, JPEG, PNG formats only!</p>
+          <p>JPEG, PNG or WebP, up to 5 MB</p>
           <div className={"up-del-box"}>
             <Button component="label" onChange={handleImageViewer}>
               <CloudDownloadIcon />

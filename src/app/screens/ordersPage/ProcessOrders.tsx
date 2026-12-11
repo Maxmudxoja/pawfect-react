@@ -14,7 +14,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { T } from "../../../lib/types/common";
 import { OrderStatus } from "../../../lib/enums/order_enum";
 import OrderService from "../../services/OrderService";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { confirmAction, toast } from "../../../lib/feedback";
 
 /** REDUX SLICE & SELECTOR **/
 const processOrdersRetriever = createSelector(
@@ -44,7 +44,10 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
         orderStatus: OrderStatus.FINISH,
       };
 
-      const confrimation = window.confirm("Have you recieved your order ?");
+      const confrimation = await confirmAction({
+        title: "Have you received your order?",
+        confirmText: "Yes, received",
+      });
       if (confrimation) {
         const order = new OrderService();
         await order.updateOrder(input);
@@ -54,7 +57,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
       }
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      toast.error(err);
     }
   };
 

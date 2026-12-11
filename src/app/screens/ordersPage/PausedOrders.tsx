@@ -11,7 +11,7 @@ import { Messages, serverApi } from "../../../lib/config";
 import { retrievePausedOrders } from "./selector";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/orders";
 import { T } from "../../../lib/types/common";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { confirmAction, toast } from "../../../lib/feedback";
 import { OrderStatus } from "../../../lib/enums/order_enum";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
@@ -42,7 +42,11 @@ export default function PausedOrders(props: PausedOrdersProps) {
         orderStatus: OrderStatus.DELETE,
       };
 
-      const confrimation = window.confirm("Do you want to delete the order ?");
+      const confrimation = await confirmAction({
+        title: "Cancel this order?",
+        confirmText: "Cancel order",
+        cancelText: "Keep",
+      });
       if (confrimation) {
         const order = new OrderService();
         await order.updateOrder(input);
@@ -51,7 +55,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
       }
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      toast.error(err);
     }
   };
 
@@ -66,9 +70,10 @@ export default function PausedOrders(props: PausedOrdersProps) {
         orderStatus: OrderStatus.PROCESS,
       };
 
-      const confrimation = window.confirm(
-        "Do you want to proceed with payment ?",
-      );
+      const confrimation = await confirmAction({
+        title: "Pay for this order?",
+        confirmText: "Pay",
+      });
       if (confrimation) {
         const order = new OrderService();
         await order.updateOrder(input);
@@ -78,7 +83,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
       }
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      toast.error(err);
     }
   };
   return (

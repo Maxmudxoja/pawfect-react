@@ -9,7 +9,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
 import { Messages, serverApi } from "../../../lib/config";
-import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import { toast } from "../../../lib/feedback";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 
@@ -58,7 +58,7 @@ export default function Basket(props: BasketProps) {
       history.push("/orders");
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
+      toast.error(err);
     }
   };
 

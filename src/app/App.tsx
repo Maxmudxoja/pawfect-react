@@ -16,8 +16,8 @@ import HelpPage from "./screens/helpPage";
 import useBasket from "./hooks/useBasket";
 import AuthenticationModal from "./components/auth";
 import { T } from "../lib/types/common";
-import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
-import { Messages } from "../lib/config";
+import { toast } from "../lib/feedback";
+import FeedbackHost from "./components/feedback";
 import MemberService from "./services/MemberService";
 import { isUnauthorized } from "./services/api";
 import { useGlobals } from "./hooks/useGlobals";
@@ -46,13 +46,13 @@ function App() {
       const member = new MemberService();
       await member.logout();
 
-      await sweetTopSuccessAlert("Success ", 700);
       setAuthMember(null);
+      toast.success("You have been logged out.");
     } catch (err) {
       // 401 = cookie allaqachon yo'q (muddati tugagan) — natija baribir "chiqildi".
       if (isUnauthorized(err)) return setAuthMember(null);
       console.log(err);
-      sweetErrorHandling(Messages.error1);
+      toast.error(err);
     }
   };
 
@@ -112,6 +112,7 @@ function App() {
         handleLoginClose={handleLoginClose}
         handleSignupClose={handleSignupClose}
       />
+      <FeedbackHost />
     </>
   );
 }
