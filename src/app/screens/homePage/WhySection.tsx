@@ -35,7 +35,7 @@ const POINTS: WhyPoint[] = [
   },
   {
     photo: "why-reminders",
-    alt: "Black-and-white close-up of a small fluffy dog looking up with its tongue out",
+    alt: "Warm sepia close-up of a small fluffy dog looking up with its tongue out",
     position: "50% 72%",
     icon: <NotificationsActiveOutlined />,
     title: "Reminders for vaccines and visits",

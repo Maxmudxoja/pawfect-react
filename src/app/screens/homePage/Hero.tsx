@@ -1,7 +1,7 @@
 // HERO: to'liq kenglikdagi foto slayder (Swiper, fade). Har slaydda chap pastda o'z matnimiz va tugmalar.
 // ~6 soniyada almashadi; sichqoncha ustida yoki ichida fokus bo'lsa — pauza. prefers-reduced-motion: reduce bo'lsa
 // avtomatik almashish va fade o'chadi — faqat ‹ › tugmalari va nuqtalar bilan.
-// Rasmlar: public/hero/*.webp (1920 va 960 px, srcset), birinchisi eager + fetchpriority="high", qolganlari lazy.
+// Rasmlar: public/hero/*.webp (odatda 1920 va 960 px, srcset), birinchisi eager + fetchpriority="high", qolganlari lazy.
 // Faol bo'lmagan slayd matni CSS'da visibility: hidden — tugmalari Tab bilan tanlanmaydi (aria-hidden bilan mos).
 import React, { useEffect, useRef, useState } from "react";
 import { Button, Container, IconButton } from "@mui/material";
@@ -31,7 +31,8 @@ interface HeroAction {
 
 interface HeroSlide {
   key: string;
-  image: string; //    public/hero/<image>-{960,1920}.webp
+  image: string; //    public/hero/<image>-<kenglik>.webp
+  widths: number[]; // mavjud kengliklar (kichikdan kattaga); asl rasm kichik bo'lsa kattalashtirilmaydi
   alt: string;
   position: string; // object-position: yuz kesilmasin (desktop'da keng, telefonda kvadratga yaqin kadr)
   title: string;
@@ -59,6 +60,7 @@ export default function Hero({ onSignupClick }: HeroProps) {
     {
       key: "grooming",
       image: "grooming",
+      widths: [960, 1920],
       alt: "A groomer gently combing a fluffy white Pomeranian on a grooming table",
       position: "58% 12%",
       title: "Grooming, with love.",
@@ -72,8 +74,9 @@ export default function Hero({ onSignupClick }: HeroProps) {
     {
       key: "shop",
       image: "cat",
+      widths: [960], // asl foto vertikal va 985 px — kattalashtirmaymiz; cover bilan tabiiy kesiladi
       alt: "A tabby cat with green eyes lying on a warm wooden floor, looking at the camera",
-      position: "100% 30%",
+      position: "70% 20%",
       title: "Everything your pet needs",
       ko: "우리 아이에게 필요한 모든 것",
       lead: `Food, snacks, toys and care products for dogs and cats — free delivery from ${formatKRW(FREE_DELIVERY_MIN)}.`,
@@ -82,6 +85,7 @@ export default function Hero({ onSignupClick }: HeroProps) {
     {
       key: "reminders",
       image: "dog-cat",
+      widths: [960, 1920],
       alt: "A grey Weimaraner and a black-and-white cat resting side by side on a carpet",
       position: "60% 40%",
       title: "Reminders that care",
@@ -164,8 +168,8 @@ export default function Hero({ onSignupClick }: HeroProps) {
           >
             <img
               className="pf-hero-photo"
-              src={`${HERO_DIR}/${slide.image}-1920.webp`}
-              srcSet={`${HERO_DIR}/${slide.image}-960.webp 960w, ${HERO_DIR}/${slide.image}-1920.webp 1920w`}
+              src={`${HERO_DIR}/${slide.image}-${slide.widths[slide.widths.length - 1]}.webp`}
+              srcSet={slide.widths.map((w) => `${HERO_DIR}/${slide.image}-${w}.webp ${w}w`).join(", ")}
               sizes="100vw"
               alt={slide.alt}
               style={{ objectPosition: slide.position }}
