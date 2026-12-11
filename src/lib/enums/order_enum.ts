@@ -27,3 +27,6 @@ export const ORDER_MAX_LINES = 20;
 // GET /order/all: standart va maksimal limit.
 export const ORDER_LIST_DEFAULT_LIMIT = 10;
 export const ORDER_LIST_MAX_LIMIT = 50;
+
+// Buyurtma to'langanda (PAUSE -> PROCESS) member'ga shuncha ball qo'shiladi (backend OrderService).
+export const POINTS_PER_PAID_ORDER = 1;

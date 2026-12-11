@@ -65,9 +65,9 @@ export const formatMinutes = (minutes: number): string => {
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 };
 
-const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // Hafta dushanbadan boshlanadigan tartib (Koreyada odatiy): 1..6, 0.
-const MONDAY_FIRST = [1, 2, 3, 4, 5, 6, 0];
+export const MONDAY_FIRST = [1, 2, 3, 4, 5, 6, 0];
 
 // Groomer ish kunlari (0 = yakshanba): [2,3,4,5,6] -> "Tue–Sat", [3,4,5,6,0] -> "Wed–Sun", [2,4,6] -> "Tue, Thu, Sat".
 // Ketma-ket 3 va undan ko'p kun "A–B" ko'rinishida qisqartiriladi.

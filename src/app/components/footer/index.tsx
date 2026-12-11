@@ -24,6 +24,7 @@ export default function Footer() {
         <nav className="pf-footer-col" aria-label="Footer">
           <h2 className="pf-footer-title">Explore</h2>
           <Link to="/">Home</Link>
+          <Link to="/services">Grooming</Link>
           <Link to="/products">Shop</Link>
           {authMember && <Link to="/orders">Orders</Link>}
           <Link to="/help">Help</Link>
@@ -32,8 +33,8 @@ export default function Footer() {
         <div className="pf-footer-col">
           <h2 className="pf-footer-title">Salon</h2>
           <span>Seoul, Korea</span>
-          <span>Open daily · Korea time (KST)</span>
           <span>Grooming by appointment</span>
+          <Link to="/help">Opening hours &amp; contact</Link>
         </div>
       </Container>
       <Container>

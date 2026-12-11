@@ -1,6 +1,7 @@
 // PET YORDAMCHILARI (sof funksiyalar, React'siz): yosh, vaksina holati (KST kunlari bo'yicha), forma validatsiyasi
 // va backend'ga yuboriladigan ma'lumot. Qoidalar backend pet_controller / Pet.service / uploader bilan mos.
 import { PetGender, PetSize, PetSpecies } from "./enums/pet_enum";
+import { VACCINE_DUE_DAYS } from "./enums/notification_enum";
 import { Pet, Vaccination } from "./types/pet";
 import { KST_TIME_ZONE } from "./format";
 
@@ -61,8 +62,8 @@ export const petAge = (birthIso: string | undefined, now: Date = new Date()): st
 
 /** VAKSINALAR */
 
-// Backend cron keyingi emlashga 7 kun qolganda eslatma yuboradi — "Due soon" chegarasi ham shu.
-export const VACCINE_DUE_SOON_DAYS = 7;
+// Backend cron keyingi emlashga VACCINE_DUE_DAYS (7) kun qolganda eslatma yuboradi — "Due soon" chegarasi ham shu.
+export const VACCINE_DUE_SOON_DAYS = VACCINE_DUE_DAYS;
 
 export type VaccineStatusKind = "overdue" | "dueSoon" | "ok" | "none";
 export interface VaccineStatus {

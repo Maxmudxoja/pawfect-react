@@ -52,3 +52,9 @@ export const MEMBER_REQUEST_MAX_LENGTH = 500;
 
 // Boshlanishiga shuncha daqiqadan kam qolgan bronni egasi bekor qila olmaydi.
 export const CANCEL_LIMIT_MINUTES = 120;
+
+// Admin bronni NO_SHOW (kelmadi) deb belgilashi mumkin: boshlanishidan shuncha daqiqa o'tgach.
+export const NO_SHOW_AFTER_MINUTES = 30;
+
+// BOOKED bron boshlanishidan shuncha daqiqa o'tsa avtomatik NO_SHOW bo'ladi (backend cron, 10 daqiqada bir).
+export const AUTO_NO_SHOW_AFTER_MINUTES = 60;
