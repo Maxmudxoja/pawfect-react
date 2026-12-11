@@ -1,10 +1,12 @@
-// PETS PAGE (faqat login): /pets — ro'yxat, /pets/new — qo'shish, /pets/:petId/edit — tahrirlash. Login tekshiruvi tugaguncha skeleton, login bo'lmasa bosh sahifaga.
+// PETS PAGE (faqat login): /pets — ro'yxat, /pets/new — qo'shish, /pets/:petId/edit — tahrirlash,
+// /pets/:petId — pet sahifasi. Login tekshiruvi tugaguncha skeleton, login bo'lmasa bosh sahifaga.
 import React, { useEffect } from "react";
 import { Container, Skeleton } from "@mui/material";
 import { Route, Switch, useHistory, useRouteMatch } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
 import PetList from "./PetList";
 import PetForm from "./PetForm";
+import PetDetail from "./PetDetail";
 import "../../../css/pets.css";
 
 export default function PetsPage() {
@@ -34,6 +36,9 @@ export default function PetsPage() {
       </Route>
       <Route exact path={`${path}/:petId/edit`}>
         <PetForm />
+      </Route>
+      <Route exact path={`${path}/:petId`}>
+        <PetDetail />
       </Route>
       <Route exact path={path}>
         <PetList />
