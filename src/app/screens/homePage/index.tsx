@@ -43,9 +43,10 @@ const HOME_PRODUCT_LIMIT = 4;
 
 interface HomePageProps {
   onAdd: (item: CartItem) => AddResult;
+  onSignupClick: () => void; // hero'dagi "Sign up" (login bo'lmaganda)
 }
 
-export default function HomePage({ onAdd }: HomePageProps) {
+export default function HomePage({ onAdd, onSignupClick }: HomePageProps) {
   const { setServices, setGroomers, setPopularProducts, setNewProducts, setTopUsers } =
     actionDispatch(useDispatch());
   const [status, setStatus] = useState<Record<SectionKey, LoadStatus>>({
@@ -112,7 +113,7 @@ export default function HomePage({ onAdd }: HomePageProps) {
 
   return (
     <div className="pf-home">
-      <Hero />
+      <Hero onSignupClick={onSignupClick} />
       <ServicesSection status={status.services} />
       <GroomersSection status={status.groomers} />
       <ProductsSection kind="popular" status={status.popular} onAdd={onAdd} />

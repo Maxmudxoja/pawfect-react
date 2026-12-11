@@ -25,3 +25,6 @@ yarn-error.log*
 
 # faqat npm ishlatiladi
 yarn.lock
+
+# Asl (optimallashtirilmagan) rasmlar — repoga kirmaydi; public/ da faqat optimallashtirilgan WebP
+/assets-src

@@ -1,74 +1,136 @@
 /* BOSH SAHIFA (screens/homePage). Tokenlar css/index.css da. Breakpoint'lar: 1200 / 900 / 600 px. */
 
-/* ============ HERO ============ */
+/* ============ HERO: to'liq kenglikdagi foto slayder ============ */
+/* Balandlik: desktop ~70vh (640px gacha), telefonda ~60vh. Navbar hero ustida emas — oddiy fonda qoladi. */
 .pf-hero {
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
-  border-bottom: 1px solid var(--border);
+  height: min(70vh, 640px);
+  min-height: 440px;
+  background: #2b1d15; /* rasm yuklanguncha */
+  color: #fff;
 }
-
+.pf-hero-swiper,
+.pf-hero-slide {
+  height: 100%;
+}
+.pf-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Matn o'qilishi uchun: chap pastdan qorong'i gradient. Matn ostida qoplama >= 0.6 — eng oq piksel ustida ham
+   oq matn kontrasti >= 4.5:1 (WCAG AA). */
+.pf-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(28, 18, 12, 0.82) 0%, rgba(28, 18, 12, 0.62) 38%, rgba(28, 18, 12, 0) 72%),
+    linear-gradient(to right, rgba(28, 18, 12, 0.45) 0%, rgba(28, 18, 12, 0) 60%);
+}
 .pf-hero-inner {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 40px;
-  padding-top: 88px; /* panja izlari shu bo'shliqda yuradi — matnga tegmaydi */
-  padding-bottom: 56px;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding-bottom: 88px; /* pastda ‹ • • • › boshqaruvi uchun joy */
 }
-
+.pf-hero-copy {
+  max-width: 560px;
+}
+/* Faol bo'lmagan slayd matni ko'rinmaydi va Tab bilan tanlanmaydi (fade paytida rasm so'nadi). */
+.pf-hero-slide:not(.swiper-slide-active) .pf-hero-copy {
+  visibility: hidden;
+}
 .pf-hero-title {
   margin: 0;
   font-size: 52px;
   line-height: 1.1;
   letter-spacing: -0.03em;
+  color: #fff;
 }
-
 .pf-hero-ko {
   margin: 10px 0 0;
   font-size: 20px;
   font-weight: 600;
-  color: var(--accent-text);
+  color: #fff;
 }
-
 .pf-hero-lead {
-  margin: 20px 0 0;
-  max-width: 520px;
+  margin: 14px 0 0;
   font-size: 17px;
-  color: var(--text-muted);
+  line-height: 1.55;
+  color: #fff;
 }
-
 .pf-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
-.pf-hero-visual {
-  display: flex;
-  justify-content: center;
-}
-.pf-hero-art {
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-}
-
-/* Panja izlari (PawTrail): faqat hero'ning yuqori chetida. */
-.pf-paw-trail {
+/* O'ng pastda: ‹ nuqtalar › */
+.pf-hero-controls-wrap {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 2;
   pointer-events: none;
 }
-.pf-paw-print {
+.pf-hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.pf-hero-controls > * {
+  pointer-events: auto;
+}
+.MuiIconButton-root.pf-hero-arrow {
+  color: #fff;
+  background: rgba(28, 18, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.MuiIconButton-root.pf-hero-arrow:hover {
+  background: rgba(28, 18, 12, 0.8);
+}
+.pf-hero-dots {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+}
+/* Nuqta kichik ko'rinadi, lekin bosiladigan maydoni 24x24. */
+.pf-hero-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pf-hero-dot::after {
+  content: "";
   position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(28, 18, 12, 0.35);
+  transform: translate(-50%, -50%);
+}
+.pf-hero-dot.is-active::after {
   width: 22px;
-  height: 20px;
-  fill: var(--primary);
-  opacity: 0.14;
-  transform: translate(-50%, -50%) rotate(var(--rot, 90deg));
+  background: #fff;
+}
+.pf-hero-dot:focus-visible,
+.pf-hero .MuiIconButton-root:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* ============ BO'LIMLAR ============ */
@@ -157,28 +219,8 @@
 
 /* ============ ANIMATSIYALAR (faqat harakat cheklanmagan bo'lsa) ============ */
 @media (prefers-reduced-motion: no-preference) {
-  /* Panja izlari navbat bilan paydo bo'lib so'nadi. Har iz bir xil sikl uzunligida (--n ta iz * 0.26s + 3s),
-     faqat boshlanishi --i ga qarab siljiydi — shuning uchun keyingi aylanish hammasi uchun birga boshlanadi. */
-  .pf-paw-print {
-    opacity: 0;
-    animation: pf-paw-walk calc(var(--n) * 0.26s + 3s) ease-out infinite;
-    animation-delay: calc(var(--i) * 0.26s + 0.6s);
-  }
-}
-
-@keyframes pf-paw-walk {
-  0% {
-    opacity: 0;
-  }
-  6% {
-    opacity: 0.3;
-  }
-  22% {
-    opacity: 0.3;
-  }
-  34%,
-  100% {
-    opacity: 0;
+  .pf-hero-dot::after {
+    transition: width 0.25s ease, background-color 0.25s ease;
   }
 }
 
@@ -190,23 +232,8 @@
 }
 
 @media (max-width: 899px) {
-  .pf-hero-inner {
-    grid-template-columns: 1fr;
-    padding-top: 48px;
-    text-align: center;
-  }
-  .pf-hero-lead {
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .pf-hero-actions {
-    justify-content: center;
-  }
-  .pf-hero-art {
-    max-width: 380px;
-  }
-  .pf-paw-trail {
-    display: none;
+  .pf-hero-copy {
+    max-width: 480px;
   }
   .pf-section {
     padding: 56px 0;
@@ -214,11 +241,35 @@
 }
 
 @media (max-width: 599px) {
+  .pf-hero {
+    height: 60vh;
+    min-height: 460px;
+  }
+  .pf-hero-inner {
+    padding-bottom: 76px;
+  }
   .pf-hero-title {
-    font-size: 34px;
+    font-size: 30px;
   }
   .pf-hero-ko {
-    font-size: 17px;
+    margin-top: 6px;
+    font-size: 16px;
+  }
+  .pf-hero-lead {
+    font-size: 15px;
+  }
+  .pf-hero-actions {
+    margin-top: 18px;
+  }
+  .pf-hero-actions .MuiButton-root {
+    padding: 8px 18px;
+    font-size: 15px;
+  }
+  .pf-hero-controls {
+    justify-content: center;
+  }
+  .pf-hero-controls-wrap {
+    bottom: 16px;
   }
   .pf-section-head {
     flex-direction: column;
@@ -230,7 +281,24 @@
 }
 
 /* ============ WHY PAWFECT ============ */
+.pf-card.pf-why-card {
+  overflow: hidden;
+}
+/* Foto kartaning yuqori chetiga to'liq yopishadi (karta padding'i 20px). */
+.pf-why-photo {
+  display: block;
+  width: calc(100% + 40px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: -20px -20px 0;
+  object-fit: cover;
+  background: var(--primary-tint);
+}
 .pf-why-icon {
+  margin-top: -24px; /* ikonka foto chetiga chiqib turadi */
+  position: relative;
+  border: 3px solid var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;

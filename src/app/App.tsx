@@ -93,7 +93,7 @@ function App() {
             <HelpPage />
           </Route>
           <Route path="/">
-            <HomePage onAdd={onAdd} />
+            <HomePage onAdd={onAdd} onSignupClick={() => setAuthMode("signup")} />
           </Route>
         </Switch>
       </main>
