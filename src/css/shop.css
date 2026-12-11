@@ -1,0 +1,167 @@
+/* SHOP (/products): filtrlar paneli, kategoriya chip'lari, segment tugmalar va natijalar.
+   Umumiy grid, mahsulot kartochkasi, sahifa sarlavhasi va pager — css/components.css da. */
+
+.pf-shop-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.pf-shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pf-shop-search {
+  flex: 1 1 260px;
+}
+.pf-shop-sort {
+  flex: 0 0 200px;
+}
+
+/* Segment tugmalar (All pets / Dogs / Cats): tanlangan = --action fon + oq matn (5.17:1). */
+.pf-segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.pf-segmented-item {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-segmented-item:hover {
+  background: var(--primary-tint);
+}
+.pf-segmented-item[aria-pressed="true"] {
+  background: var(--action);
+  color: #fff;
+}
+
+/* Kategoriya chip'lari: tanlangani --action fon + oq matn, qolganlari tint fon + to'q matn (6.92:1). */
+.pf-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pf-filter-chip {
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-filter-chip:hover {
+  background: var(--primary-tint);
+  border-color: var(--primary-tint);
+}
+.pf-filter-chip[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+}
+
+.pf-segmented-item:focus-visible,
+.pf-filter-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.pf-shop-results {
+  scroll-margin-top: 96px; /* sahifa almashganda sticky navbar ostida qolmasin */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-segmented-item,
+  .pf-filter-chip {
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+  .pf-shop-grid .pf-reveal-item {
+    animation: pf-fade-up 0.4s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  @keyframes pf-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Shop grid: 4 -> 3 -> 2 ustun (telefonda ham 2 ta — ro'yxatni ko'zdan kechirish oson). */
+@media (max-width: 1199px) {
+  .pf-grid.pf-shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .pf-grid.pf-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-shop-sort {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-grid.pf-shop-grid {
+    gap: 12px;
+  }
+  .pf-shop-grid .pf-product-body {
+    padding: 10px 12px 12px;
+  }
+  .pf-shop-grid .pf-product-name {
+    font-size: 14px;
+  }
+  .pf-shop-filters {
+    padding: 12px;
+  }
+  .pf-shop-toolbar > * {
+    flex: 1 1 100%;
+  }
+  .pf-segmented {
+    display: flex;
+  }
+  .pf-segmented-item {
+    flex: 1;
+  }
+  /* Chip'lar bir qatorda gorizontal suriladi. */
+  .pf-filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -12px;
+    padding: 2px 12px 4px;
+    scrollbar-width: none;
+  }
+  .pf-filter-chip {
+    flex: none;
+  }
+}

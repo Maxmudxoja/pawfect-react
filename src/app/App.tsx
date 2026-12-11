@@ -18,6 +18,7 @@ import { toast } from "../lib/feedback";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
+import "../css/components.css";
 
 function App() {
   const { setAuthMember } = useGlobals();
