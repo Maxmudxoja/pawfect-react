@@ -182,13 +182,14 @@ describe("pet payload", () => {
       petSpecies: "CAT",
       petBreed: "Korean shorthair",
       petSize: "SMALL",
-      petGender: null,
       petNeutered: true,
       petBirthDate: "2024-03-01T00:00:00+09:00",
       petWeightKg: 4.5,
       petAllergies: [],
     });
     expect(toPetPayload(values, "edit")).not.toHaveProperty("petSpecies");
+    // Jins tanlanmagan bo'lsa yuborilmaydi (backend null'ni rad etadi).
+    expect(toPetPayload(values, "edit")).not.toHaveProperty("petGender");
   });
 
   it("round-trips a pet into form values (birth date in KST)", () => {
