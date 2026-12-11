@@ -116,7 +116,7 @@ textarea {
 .pf-skip-link {
   position: absolute;
   left: 16px;
-  top: -60px;
+  top: -120px; /* soyasi ham ko'rinmasligi uchun */
   z-index: 2000;
   padding: 10px 16px;
   background: var(--surface);
