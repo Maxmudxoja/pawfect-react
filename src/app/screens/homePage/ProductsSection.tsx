@@ -7,11 +7,12 @@ import ProductCard, { ProductCardSkeleton } from "../../components/productCard";
 import { LoadStatus } from "../../../lib/types/common";
 import { Product } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
+import { AddResult } from "../../../lib/basket";
 
 interface ProductsSectionProps {
   kind: "popular" | "new";
   status: LoadStatus;
-  onAdd: (item: CartItem) => void;
+  onAdd: (item: CartItem) => AddResult;
 }
 
 const COPY = {

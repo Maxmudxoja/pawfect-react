@@ -1,72 +1,55 @@
+// useBasket: savat holati + localStorage. Mantiq lib/basket.ts dagi sof funksiyalarda.
+// localStorage ishlamasa (masalan, xususiy rejim) yoki qiymat buzilgan bo'lsa — savat bo'sh boshlanadi, ilova yiqilmaydi.
 import { useState } from "react";
 import { CartItem } from "../../lib/types/search";
+import {
+  AddResult,
+  CART_STORAGE_KEY,
+  addItem,
+  deleteItem,
+  loadCart,
+  removeOne,
+} from "../../lib/basket";
+
+const readStorage = (): CartItem[] => {
+  try {
+    return loadCart(localStorage.getItem(CART_STORAGE_KEY));
+  } catch {
+    return [];
+  }
+};
+
+const writeStorage = (cart: CartItem[]) => {
+  try {
+    if (cart.length === 0) localStorage.removeItem(CART_STORAGE_KEY);
+    else localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch {
+    // saqlab bo'lmadi — savat faqat shu sessiyada qoladi
+  }
+};
 
 const useBasket = () => {
-  const cartJason: string | null = localStorage.getItem("cartData");
-  const currentCart = cartJason ? JSON.parse(cartJason) : [];
+  const [cartItems, setCartItems] = useState<CartItem[]>(readStorage);
 
-  const [cartItems, setCartItems] = useState<CartItem[]>(currentCart);
-
-  const onAdd = (input: CartItem) => {
-    const exist: any = cartItems.find(
-      (item: CartItem) => item._id === input._id,
-    );
-    if (exist) {
-      const cartUpdate = cartItems.map((item: CartItem) =>
-        item._id === input._id
-          ? { ...exist, quantity: exist.quantity + 1 }
-          : item,
-      );
-      setCartItems(cartUpdate);
-      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
-    } else {
-      const cartUpdate = [...cartItems, { ...input }];
-      setCartItems(cartUpdate);
-      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
-    }
+  const update = (next: CartItem[]) => {
+    setCartItems(next);
+    writeStorage(next);
   };
 
-  const onRemove = (input: CartItem) => {
-    const exist: any = cartItems.find(
-      (item: CartItem) => item._id === input._id,
-    );
-    if (exist.quantity === 1) {
-      const cartUpdate = cartItems.filter(
-        (item: CartItem) => item._id !== input._id,
-      );
-      setCartItems(cartUpdate);
-      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
-    } else {
-      const cartUpdate = cartItems.map((item: CartItem) =>
-        item._id === input._id
-          ? { ...exist, quantity: exist.quantity - 1 }
-          : item,
-      );
-      setCartItems(cartUpdate);
-      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
-    }
+  // input.quantity tacha qo'shadi. Natija: added / limited / full (xabar uchun).
+  const onAdd = (input: CartItem): AddResult => {
+    const { cart, result } = addItem(cartItems, input);
+    if (cart !== cartItems) update(cart);
+    return result;
   };
 
-  const onDelete = (input: CartItem) => {
-    const cartUpdate = cartItems.filter(
-      (item: CartItem) => item._id !== input._id,
-    );
-    setCartItems(cartUpdate);
-    localStorage.setItem("cartData", JSON.stringify(cartUpdate));
-  };
+  const onRemove = (input: CartItem) => update(removeOne(cartItems, input._id));
 
-  const onDeleteAll = () => {
-    setCartItems([]);
-    localStorage.removeItem("cartData");
-  };
+  const onDelete = (input: CartItem) => update(deleteItem(cartItems, input._id));
 
-  return {
-    cartItems,
-    onAdd,
-    onRemove,
-    onDelete,
-    onDeleteAll,
-  };
+  const onDeleteAll = () => update([]);
+
+  return { cartItems, onAdd, onRemove, onDelete, onDeleteAll };
 };
 
 export default useBasket;

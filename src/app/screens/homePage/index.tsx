@@ -24,6 +24,7 @@ import { Groomer, Service } from "../../../lib/types/service";
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
 import { CartItem } from "../../../lib/types/search";
+import { AddResult } from "../../../lib/basket";
 import { LoadStatus } from "../../../lib/types/common";
 import "../../../css/home.css";
 
@@ -41,7 +42,7 @@ type SectionKey = "services" | "groomers" | "popular" | "fresh" | "members";
 const HOME_PRODUCT_LIMIT = 4;
 
 interface HomePageProps {
-  onAdd: (item: CartItem) => void;
+  onAdd: (item: CartItem) => AddResult;
 }
 
 export default function HomePage({ onAdd }: HomePageProps) {

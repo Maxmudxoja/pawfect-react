@@ -11,10 +11,11 @@ import { CartItem } from "../../../lib/types/search";
 import { serverApi } from "../../../lib/config";
 import { formatKRW, productTargetLabel } from "../../../lib/format";
 import { toast } from "../../../lib/feedback";
+import { AddResult, addResultMessage } from "../../../lib/basket";
 
 interface ProductCardProps {
   product: Product;
-  onAdd: (item: CartItem) => void;
+  onAdd: (item: CartItem) => AddResult;
   index?: number; // suzib kirish animatsiyasi kechikishi uchun
 }
 
@@ -24,14 +25,17 @@ export default function ProductCard({ product, onAdd, index = 0 }: ProductCardPr
   const detailPath = `/products/${product._id}`;
 
   const addHandler = () => {
-    onAdd({
+    const result = onAdd({
       _id: product._id,
       quantity: 1,
       name: product.productName,
       price: product.productPrice,
       image: image ?? "",
+      stock: product.productLeftCount,
     });
-    toast.success(`${product.productName} added to cart.`);
+    const message = addResultMessage(result, product.productName);
+    if (result === "added") toast.success(message);
+    else toast.info(message);
   };
 
   return (

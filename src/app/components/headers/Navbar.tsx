@@ -22,12 +22,13 @@ import { NavLink, useHistory } from "react-router-dom";
 import Basket from "./Basket";
 import Logo from "../logo";
 import { CartItem } from "../../../lib/types/search";
+import { AddResult } from "../../../lib/basket";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 
 interface NavbarProps {
   cartItems: CartItem[];
-  onAdd: (item: CartItem) => void;
+  onAdd: (item: CartItem) => AddResult;
   onRemove: (item: CartItem) => void;
   onDelete: (item: CartItem) => void;
   onDeleteAll: () => void;
