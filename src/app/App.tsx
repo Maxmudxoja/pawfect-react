@@ -9,7 +9,7 @@ import BookPage from "./screens/bookPage";
 import BookingsPage from "./screens/bookingsPage";
 import NotificationsPage from "./screens/notificationsPage";
 import ProductsPage from "./screens/productsPage";
-import UserPage from "./screens/userPage";
+import MyPage from "./screens/myPage";
 import HelpPage from "./screens/helpPage";
 import Navbar from "./components/headers/Navbar";
 import Footer from "./components/footer";
@@ -82,8 +82,12 @@ function App() {
           <Route path="/orders">
             <OrdersPage />
           </Route>
-          <Route path="/member-page">
-            <UserPage />
+          <Route path="/my-page">
+            <MyPage
+              onLoginClick={() => setAuthMode("login")}
+              onSignupClick={() => setAuthMode("signup")}
+              onLogout={handleLogoutRequest}
+            />
           </Route>
           <Route path="/help">
             <HelpPage />

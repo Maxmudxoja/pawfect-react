@@ -197,25 +197,6 @@
   gap: 8px;
 }
 
-.pf-field-help {
-  margin: 6px 0 0;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-.pf-field-help.is-error {
-  color: var(--danger-fg);
-}
-
-.pf-form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
-  row-gap: 8px;
-}
-.pf-form-wide {
-  grid-column: 1 / -1;
-}
-
 /* Radio tanlovlari: chegarali "pill" / kartochkalar. */
 .pf-choice-row {
   gap: 10px;
@@ -253,20 +234,9 @@
   font-size: 13px;
 }
 
-.pf-form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-
 @media (max-width: 599px) {
   .pf-card.pf-pet-form {
     padding: 20px 16px;
-  }
-  .pf-form-grid {
-    grid-template-columns: 1fr;
   }
   .pf-choice-row--cards {
     grid-template-columns: 1fr;
@@ -274,9 +244,6 @@
   .pf-pet-form-preview {
     width: 88px;
     height: 88px;
-  }
-  .pf-form-actions {
-    flex-direction: column-reverse;
   }
 }
 

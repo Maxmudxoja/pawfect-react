@@ -83,7 +83,7 @@ export default function Navbar(props: NavbarProps) {
 
   const goToMyPage = () => {
     closeMenu();
-    history.push("/member-page");
+    history.push("/my-page");
   };
 
   const logoutHandler = () => {
@@ -234,7 +234,7 @@ export default function Navbar(props: NavbarProps) {
             {renderLinks(closeDrawer)}
             {authMember && (
               <NavLink
-                to="/member-page"
+                to="/my-page"
                 className="pf-nav-link"
                 activeClassName="is-active"
                 onClick={closeDrawer}

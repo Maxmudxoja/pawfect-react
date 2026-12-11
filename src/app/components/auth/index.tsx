@@ -19,6 +19,7 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Logo from "../logo";
 import { Messages } from "../../../lib/config";
 import { getErrorMessage, toast } from "../../../lib/feedback";
+import { formatPhone, isValidPhone } from "../../../lib/profile";
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
 
@@ -68,6 +69,10 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
     if (!memberNick || !memberPassword || (isSignup && !memberPhone)) {
       setError(Messages.error3);
+      return;
+    }
+    if (isSignup && !isValidPhone(memberPhone)) {
+      setError("Use a Korean phone number like 010-1234-5678.");
       return;
     }
 
@@ -138,7 +143,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
             <TextField
               label="Phone number"
               value={form.memberPhone}
-              onChange={changeHandler("memberPhone")}
+              onChange={(e) => setForm((prev) => ({ ...prev, memberPhone: formatPhone(e.target.value) }))}
               autoComplete="tel"
               inputMode="tel"
               placeholder="010-1234-5678"
