@@ -32,10 +32,8 @@ export const relativeTime = (iso: string, now: Date = new Date()): string => {
 
 /** O'QILMAGANLAR BELGISI */
 
-// Navbar belgisi 9 tagacha son, undan ko'pi "9+". Shuning uchun o'qilmaganlar UNREAD_FETCH_LIMIT ta so'raladi:
-// 10 ta kelsa — "9+" (backend son qaytarmaydi, ro'yxat qaytaradi).
+// Navbar belgisi 9 tagacha son, undan ko'pi "9+". Son GET /notification/unread-count dan ({ count }) olinadi.
 export const UNREAD_BADGE_MAX = 9;
-export const UNREAD_FETCH_LIMIT = UNREAD_BADGE_MAX + 1;
 export const NOTIFICATION_POLL_MS = 60 * 1000;
 export const NOTIFICATION_MENU_SIZE = 5;
 export const NOTIFICATIONS_PAGE_SIZE = 10;

@@ -14,6 +14,17 @@ class NotificationService {
     }
   }
 
+  // GET /notification/unread-count — o'qilmaganlar soni ({ count }); faqat o'zimnikilar sanaladi.
+  public async getUnreadCount(): Promise<number> {
+    try {
+      const result = await api.get<{ count: number }>("/notification/unread-count");
+      return result.data.count;
+    } catch (err) {
+      console.log("Error, getUnreadCount: ", err);
+      throw err;
+    }
+  }
+
   // POST /notification/read — bittasini o'qilgan qiladi (boshqaning bildirishnomasi -> 404).
   public async markAsRead(notificationId: string): Promise<Notification> {
     try {

@@ -1,5 +1,5 @@
 // BILDIRISHNOMA HOOK'LARI:
-// useUnreadCount — navbar belgisi uchun o'qilmaganlar soni (UNREAD_FETCH_LIMIT gacha). Sahifa (URL) o'zgarganda,
+// useUnreadCount — navbar belgisi uchun o'qilmaganlar soni (GET /notification/unread-count). Sahifa (URL) o'zgarganda,
 //   bildirishnoma o'qilganda (notificationBuilder) va har 60 soniyada yangilanadi — faqat brauzer tab'i ko'rinib turganda.
 // useOpenNotification — bosilgan bildirishnomani o'qilgan qiladi va bog'langan sahifaga o'tadi.
 import { useCallback, useEffect, useState } from "react";
@@ -7,7 +7,7 @@ import { useHistory, useLocation } from "react-router-dom";
 import NotificationService from "../services/NotificationService";
 import { useGlobals } from "./useGlobals";
 import { Notification } from "../../lib/types/notification";
-import { NOTIFICATION_POLL_MS, UNREAD_FETCH_LIMIT, notificationLink } from "../../lib/notifications";
+import { NOTIFICATION_POLL_MS, notificationLink } from "../../lib/notifications";
 
 const isPageVisible = () => typeof document === "undefined" || document.visibilityState === "visible";
 
@@ -26,9 +26,9 @@ export function useUnreadCount(): number {
     const load = () => {
       if (!isPageVisible()) return; // yashirin tab'da serverni bezovta qilmaymiz
       new NotificationService()
-        .getMyNotifications({ isRead: false, page: 1, limit: UNREAD_FETCH_LIMIT })
-        .then((list) => {
-          if (!cancelled) setCount(list.length);
+        .getUnreadCount()
+        .then((unread) => {
+          if (!cancelled) setCount(unread);
         })
         .catch(() => {
           // belgi muhim emas: xato bo'lsa eski son qoladi (401 bo'lsa api.ts authMember'ni o'zi tozalaydi)
