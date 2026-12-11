@@ -1,24 +1,6 @@
 /* ORDERS (/orders): status tab'lari, buyurtma kartochkasi, summalar va amallar.
    Sahifa sarlavhasi, bo'sh holat va pager — css/components.css da. */
 
-.pf-orders-tabs {
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-.pf-orders-tabs .MuiTab-root {
-  min-height: 48px;
-  font-size: 15px;
-  color: var(--text-muted);
-}
-.pf-orders-tabs .MuiTab-root.Mui-selected {
-  color: var(--accent-text);
-}
-.pf-orders-tabs .MuiTabs-indicator {
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--action);
-}
-
 .pf-order-list {
   display: flex;
   flex-direction: column;
@@ -41,31 +23,6 @@
 .pf-order-date {
   margin: 2px 0 0;
   font-size: 13px;
-}
-
-/* Status belgisi: admin'dagi status ranglari (fon / matn, hammasi >= 4.5:1). */
-.pf-status {
-  flex: none;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.pf-status--booked {
-  background: var(--booked-bg);
-  color: var(--booked-fg);
-}
-.pf-status--checked-in {
-  background: var(--checked-in-bg);
-  color: var(--checked-in-fg);
-}
-.pf-status--done {
-  background: var(--done-bg);
-  color: var(--done-fg);
-}
-.pf-status--off {
-  background: var(--off-bg);
-  color: var(--off-fg);
 }
 
 .pf-order-items {

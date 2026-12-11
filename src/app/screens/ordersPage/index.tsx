@@ -155,7 +155,7 @@ export default function OrdersPage() {
           aria-label="Order status"
           variant="scrollable"
           allowScrollButtonsMobile
-          className="pf-orders-tabs"
+          className="pf-tabs"
         >
           {ORDER_TABS.map((tab) => (
             <Tab

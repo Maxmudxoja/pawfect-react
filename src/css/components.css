@@ -224,6 +224,50 @@
   margin-top: 16px;
 }
 
+/* Status tab'lari (buyurtmalar, bronlar). */
+.pf-tabs {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-tabs .MuiTab-root {
+  min-height: 48px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.pf-tabs .MuiTab-root.Mui-selected {
+  color: var(--accent-text);
+}
+.pf-tabs .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--action);
+}
+
+/* Status belgisi (buyurtma va bron): admin'dagi status ranglari (fon / matn, hammasi >= 4.5:1). */
+.pf-status {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf-status--booked {
+  background: var(--booked-bg);
+  color: var(--booked-fg);
+}
+.pf-status--checked-in {
+  background: var(--checked-in-bg);
+  color: var(--checked-in-fg);
+}
+.pf-status--done {
+  background: var(--done-bg);
+  color: var(--done-fg);
+}
+.pf-status--off {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Kartochkalar: ota element .pf-reveal ekranga kirganda (useReveal) navbat bilan suzib chiqadi. */
   .pf-reveal .pf-reveal-item {
