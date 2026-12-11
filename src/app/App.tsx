@@ -5,6 +5,7 @@ import HomePage from "./screens/homePage";
 import OrdersPage from "./screens/ordersPage";
 import PetsPage from "./screens/petsPage";
 import ServicesPage from "./screens/servicesPage";
+import BookPage from "./screens/bookPage";
 import ProductsPage from "./screens/productsPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
@@ -60,6 +61,9 @@ function App() {
         <Switch>
           <Route path="/products">
             <ProductsPage onAdd={onAdd} />
+          </Route>
+          <Route path="/book">
+            <BookPage onLoginClick={() => setAuthMode("login")} onSignupClick={() => setAuthMode("signup")} />
           </Route>
           <Route path="/services">
             <ServicesPage />
