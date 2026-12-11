@@ -3,6 +3,10 @@
 /* ============ HERO: to'liq kenglikdagi foto slayder ============ */
 /* Balandlik: desktop ~70vh (640px gacha), telefonda ~60vh. Navbar hero ustida emas — oddiy fonda qoladi. */
 .pf-hero {
+  /* Matn ustuni kengligi va chapdan soyaning so'nish masofasi (pf-hero-shade--left shu qiymatlarga bog'langan) */
+  --pf-copy-w: 560px;
+  --pf-shade-fade: 110px;
+  --pf-shade-clear: 200px;
   position: relative;
   height: min(70vh, 640px);
   min-height: 440px;
@@ -30,16 +34,16 @@
     linear-gradient(to right, rgba(28, 18, 12, 0.45) 0%, rgba(28, 18, 12, 0) 60%);
 }
 /* Chapdan soya: yuz o'ngda bo'lgan slayd uchun. To'xtash nuqtalari matn ustunining o'ng chetiga bog'langan
-   (Container lg 1200 + 24px gutter + 560px matn), shuning uchun har kenglikda matn qorong'i fonda, yuz esa ochiq.
-   Oq matn kontrasti matn zonasida ≥ 11:1 (900–1920px da o'lchangan). */
+   (Container lg 1200 + 24px gutter + --pf-copy-w), shuning uchun har kenglikda matn qorong'i fonda, yuz esa ochiq.
+   Oq matn kontrasti matn zonasida ≥ 7:1 (900–1920px da o'lchangan). */
 .pf-hero-shade--left {
-  --pf-shade-end: calc(max(24px, 50% - 576px) + 580px);
+  --pf-shade-end: calc(max(24px, 50% - 576px) + var(--pf-copy-w) + 20px);
   background: linear-gradient(
     to right,
     rgba(28, 18, 12, 0.88) 0%,
     rgba(28, 18, 12, 0.84) var(--pf-shade-end),
-    rgba(28, 18, 12, 0.4) calc(var(--pf-shade-end) + 110px),
-    rgba(28, 18, 12, 0) calc(var(--pf-shade-end) + 200px)
+    rgba(28, 18, 12, 0.4) calc(var(--pf-shade-end) + var(--pf-shade-fade)),
+    rgba(28, 18, 12, 0) calc(var(--pf-shade-end) + var(--pf-shade-clear))
   );
 }
 .pf-hero-inner {
@@ -50,7 +54,7 @@
   padding-bottom: 88px; /* pastda ‹ • • • › boshqaruvi uchun joy */
 }
 .pf-hero-copy {
-  max-width: 560px;
+  max-width: var(--pf-copy-w);
 }
 /* Faol bo'lmagan slayd matni ko'rinmaydi va Tab bilan tanlanmaydi (fade paytida rasm so'nadi). */
 .pf-hero-slide:not(.swiper-slide-active) .pf-hero-copy {
@@ -239,15 +243,18 @@
 
 /* ============ RESPONSIV ============ */
 @media (max-width: 1199px) {
+  /* Tor ekranda matn ustuni ekranning kattaroq qismini egallaydi — torroq ustun va qisqa so'nish yuzni ochiq qoldiradi */
+  .pf-hero {
+    --pf-copy-w: 440px;
+    --pf-shade-fade: 70px;
+    --pf-shade-clear: 120px;
+  }
   .pf-hero-title {
     font-size: 44px;
   }
 }
 
 @media (max-width: 899px) {
-  .pf-hero-copy {
-    max-width: 480px;
-  }
   .pf-section {
     padding: 56px 0;
   }
