@@ -12,7 +12,6 @@ import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 import HelpPage from "./screens/helpPage";
-import Test from "./screens/Test";
 
 import useBasket from "./hooks/useBasket";
 import AuthenticationModal from "./components/auth";
