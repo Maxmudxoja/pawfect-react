@@ -1,5 +1,5 @@
 // NAVBAR: barcha sahifalar uchun bitta yuqori panel (Burak'dagi HomeNavbar + OtherNavbar o'rniga).
-// Chapda logo, o'rtada bo'limlar, o'ngda savat va login / profil menyusi. md dan kichik ekranda bo'limlar Drawer ichida.
+// Chapda logo, o'rtada bo'limlar, o'ngda bildirishnomalar (login bo'lsa), savat va login / profil menyusi. md dan kichik ekranda bo'limlar Drawer ichida.
 // Login holati tekshirilguncha (authChecked = false) login tugmalari ham, avatar ham ko'rsatilmaydi — "miltillash" bo'lmasin.
 import React, { useState } from "react";
 import {
@@ -20,6 +20,7 @@ import Logout from "@mui/icons-material/Logout";
 import PersonOutline from "@mui/icons-material/PersonOutline";
 import { NavLink, useHistory } from "react-router-dom";
 import Basket from "./Basket";
+import NotificationBell from "./NotificationBell";
 import Logo from "../logo";
 import { CartItem } from "../../../lib/types/search";
 import { AddResult } from "../../../lib/basket";
@@ -44,7 +45,6 @@ interface NavItem {
   authOnly?: boolean;
 }
 
-// Yangi bo'limlar (Grooming, My pets, Bookings) o'z bosqichlarida (F4, F5) qo'shiladi.
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", exact: true },
   { to: "/services", label: "Grooming" },
@@ -142,6 +142,7 @@ export default function Navbar(props: NavbarProps) {
         </nav>
 
         <Box className="pf-navbar-actions">
+          {authMember && <NotificationBell />}
           <Basket
             cartItems={cartItems}
             onAdd={onAdd}

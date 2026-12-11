@@ -14,6 +14,7 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [authMember, setAuthMember] = useState<Member | null>(null);
   const [authChecked, setAuthChecked] = useState<boolean>(false);
   const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
+  const [notificationBuilder, setNotificationBuilder] = useState<Date>(new Date());
 
   useEffect(() => {
     localStorage.removeItem(LEGACY_MEMBER_KEY);
@@ -50,6 +51,8 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
         authChecked,
         orderBuilder,
         setOrderBuilder,
+        notificationBuilder,
+        setNotificationBuilder,
       }}
     >
       {children}

@@ -1,0 +1,145 @@
+/* NOTIFICATIONS: navbar menyusi (qo'ng'iroqcha) va /notifications sahifasi uchun umumiy qator uslubi.
+   Turi bo'yicha ikonka foni: emlash — yashil, bron — "booked", kelmadi — kulrang (hammasi >= 4.5:1). */
+
+.pf-notice-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.pf-notice-icon--vaccine {
+  background: var(--done-bg);
+  color: var(--done-fg);
+}
+.pf-notice-icon--booking {
+  background: var(--booked-bg);
+  color: var(--booked-fg);
+}
+.pf-notice-icon--missed,
+.pf-notice-icon--info {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
+.pf-notice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.pf-notice-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+.pf-notice-body {
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pf-notice-time {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.pf-notice-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--action);
+}
+
+/* Navbar menyusi */
+.pf-notice-menu {
+  width: 360px;
+  max-width: calc(100vw - 32px);
+}
+.pf-notice-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-notice-menu-empty {
+  margin: 0;
+  padding: 24px 16px;
+  text-align: center;
+}
+.MuiMenuItem-root.pf-notice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.MuiMenuItem-root.pf-notice-row.is-unread {
+  background: #fff6f1; /* --primary-tint'ning ochrog'i: --text-muted bilan 5.58:1 */
+}
+.pf-notice-menu-foot {
+  padding: 4px 8px;
+}
+
+/* /notifications ro'yxati */
+.pf-notice-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.pf-notice-item.is-unread {
+  border-color: var(--primary);
+  box-shadow: inset 4px 0 0 var(--action);
+}
+.pf-notice-item:hover:not(:disabled) {
+  border-color: var(--primary-dark);
+}
+.pf-notice-item:disabled {
+  cursor: default;
+}
+.pf-notice-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.pf-notice-item.is-unread:focus-visible {
+  box-shadow: inset 4px 0 0 var(--action), var(--focus);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-notice-item {
+    transition: border-color 0.15s ease;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-page-head--row .MuiButton-root {
+    width: 100%;
+  }
+  .pf-notice-item {
+    padding: 14px;
+    gap: 12px;
+  }
+}

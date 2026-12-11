@@ -2,6 +2,7 @@
 
 import { Booking } from "./booking";
 import { Member } from "./member";
+import { Notification } from "./notification";
 import { Order } from "./orders";
 import { Pet } from "./pet";
 import { Product } from "./product";
@@ -15,6 +16,7 @@ export interface AppRootState {
   petsPage: PetsPageState;
   servicesPage: ServicesPageState;
   bookingsPage: BookingsPageState;
+  notificationsPage: NotificationsPageState;
 }
 
 /** HOMEPAGE*/
@@ -58,4 +60,10 @@ export interface ServicesPageState {
 
 export interface BookingsPageState {
   bookings: Booking[]; // faol tab va sahifadagi bronlar (bir nechta status birlashtirilgan)
+}
+
+/** NOTIFICATIONS PAGE */
+
+export interface NotificationsPageState {
+  notifications: Notification[]; // faol tab (All / Unread) va sahifadagi bildirishnomalar
 }

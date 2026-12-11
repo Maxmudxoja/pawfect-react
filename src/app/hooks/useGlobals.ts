@@ -1,4 +1,4 @@
-// GLOBAL CONTEXT: butun ilovaga kerak bo'lgan holat (login bo'lgan member, buyurtmalarni qayta yuklash signali).
+// GLOBAL CONTEXT: butun ilovaga kerak bo'lgan holat (login bo'lgan member, buyurtma va bildirishnomalarni qayta yuklash signali).
 import { createContext, useContext } from "react";
 import { Member } from "../../lib/types/member";
 
@@ -10,6 +10,9 @@ interface GlobalInterface {
   authChecked: boolean;
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
+  // Bildirishnoma o'qilgan deb belgilanganda yangilanadi: navbar qo'ng'iroqchasi va /notifications qayta yuklanadi.
+  notificationBuilder: Date;
+  setNotificationBuilder: (input: Date) => void;
 }
 
 export const GlobalContext = createContext<GlobalInterface | undefined>(
