@@ -25,7 +25,7 @@ const actionDispatch = (dispatch: Dispatch) => ({
 });
 export default function OrdersPage() {
   const history = useHistory();
-  const { orderBuilder, authMember } = useGlobals();
+  const { orderBuilder, authMember, authChecked } = useGlobals();
   const [value, setValue] = useState("1");
 
   const { setPausedOrders, setProcessOrders, setFinishedOrders } =
@@ -61,7 +61,10 @@ export default function OrdersPage() {
     setValue(newValue);
   };
 
-  if (!authMember) history.push("/");
+  // Login tekshiruvi tugagach ham member bo'lmasa — bosh sahifaga (render paytida emas, effect'da).
+  useEffect(() => {
+    if (authChecked && !authMember) history.push("/");
+  }, [authChecked, authMember, history]);
 
   return (
     <div className={"order-page"}>

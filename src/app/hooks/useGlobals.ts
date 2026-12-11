@@ -1,9 +1,13 @@
+// GLOBAL CONTEXT: butun ilovaga kerak bo'lgan holat (login bo'lgan member, buyurtmalarni qayta yuklash signali).
 import { createContext, useContext } from "react";
 import { Member } from "../../lib/types/member";
 
 interface GlobalInterface {
+  // Login bo'lgan member (null = login yo'q). Yagona manba — GET /member/detail.
   authMember: Member | null;
   setAuthMember: (member: Member | null) => void;
+  // true = ilova ochilganda /member/detail tekshiruvi tugadi. Shu paytgacha sahifalar "login yo'q" deb qaror qilmaydi.
+  authChecked: boolean;
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
 }

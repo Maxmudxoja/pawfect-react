@@ -19,6 +19,7 @@ import { T } from "../lib/types/common";
 import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import MemberService from "./services/MemberService";
+import { isUnauthorized } from "./services/api";
 import { useGlobals } from "./hooks/useGlobals";
 
 function App() {
@@ -48,6 +49,8 @@ function App() {
       await sweetTopSuccessAlert("Success ", 700);
       setAuthMember(null);
     } catch (err) {
+      // 401 = cookie allaqachon yo'q (muddati tugagan) — natija baribir "chiqildi".
+      if (isUnauthorized(err)) return setAuthMember(null);
       console.log(err);
       sweetErrorHandling(Messages.error1);
     }

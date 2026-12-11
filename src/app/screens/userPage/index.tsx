@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Box, Container, Stack } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -11,9 +12,12 @@ import { serverApi } from "../../../lib/config";
 
 export default function UserPage() {
   const history = useHistory();
-  const { authMember } = useGlobals();
+  const { authMember, authChecked } = useGlobals();
 
-  if (!authMember) history.push("/");
+  // Login tekshiruvi tugagach ham member bo'lmasa — bosh sahifaga (render paytida emas, effect'da).
+  useEffect(() => {
+    if (authChecked && !authMember) history.push("/");
+  }, [authChecked, authMember, history]);
 
   return (
     <div className={"user-page"}>
