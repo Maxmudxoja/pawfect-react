@@ -356,7 +356,7 @@
 
 @media (max-width: 899px) {
   .pf-detail-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); /* 1fr ning min-width: auto si Swiper'ni kengaytirib gorizontal scroll berardi */
     gap: 28px;
   }
   .pf-gallery {
