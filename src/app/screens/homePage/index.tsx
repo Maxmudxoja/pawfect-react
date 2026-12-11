@@ -6,10 +6,24 @@ import { Dispatch } from "@reduxjs/toolkit";
 import Hero from "./Hero";
 import ServicesSection from "./ServicesSection";
 import GroomersSection from "./GroomersSection";
-import { setGroomers, setServices } from "./slice";
+import ProductsSection from "./ProductsSection";
+import WhySection from "./WhySection";
+import TopMembers from "./TopMembers";
+import {
+  setGroomers,
+  setNewProducts,
+  setPopularProducts,
+  setServices,
+  setTopUsers,
+} from "./slice";
 import ServiceService from "../../services/ServiceService";
 import GroomerService from "../../services/GroomerService";
+import ProductService from "../../services/ProductServices";
+import MemberService from "../../services/MemberService";
 import { Groomer, Service } from "../../../lib/types/service";
+import { Product } from "../../../lib/types/product";
+import { Member } from "../../../lib/types/member";
+import { CartItem } from "../../../lib/types/search";
 import { LoadStatus } from "../../../lib/types/common";
 import "../../../css/home.css";
 
@@ -17,15 +31,28 @@ import "../../../css/home.css";
 const actionDispatch = (dispatch: Dispatch) => ({
   setServices: (data: Service[]) => dispatch(setServices(data)),
   setGroomers: (data: Groomer[]) => dispatch(setGroomers(data)),
+  setPopularProducts: (data: Product[]) => dispatch(setPopularProducts(data)),
+  setNewProducts: (data: Product[]) => dispatch(setNewProducts(data)),
+  setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
 });
 
-type SectionKey = "services" | "groomers";
+type SectionKey = "services" | "groomers" | "popular" | "fresh" | "members";
 
-export default function HomePage() {
-  const { setServices, setGroomers } = actionDispatch(useDispatch());
+const HOME_PRODUCT_LIMIT = 4;
+
+interface HomePageProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function HomePage({ onAdd }: HomePageProps) {
+  const { setServices, setGroomers, setPopularProducts, setNewProducts, setTopUsers } =
+    actionDispatch(useDispatch());
   const [status, setStatus] = useState<Record<SectionKey, LoadStatus>>({
     services: "loading",
     groomers: "loading",
+    popular: "loading",
+    fresh: "loading",
+    members: "loading",
   });
 
   useEffect(() => {
@@ -50,6 +77,31 @@ export default function HomePage() {
       })
       .catch(() => done("groomers", "error"));
 
+    const product = new ProductService();
+    product
+      .getProducts({ page: 1, limit: HOME_PRODUCT_LIMIT, order: "productViews" })
+      .then((data) => {
+        setPopularProducts(data);
+        done("popular", "ready");
+      })
+      .catch(() => done("popular", "error"));
+
+    product
+      .getProducts({ page: 1, limit: HOME_PRODUCT_LIMIT, order: "createdAt" })
+      .then((data) => {
+        setNewProducts(data);
+        done("fresh", "ready");
+      })
+      .catch(() => done("fresh", "error"));
+
+    new MemberService()
+      .getTopUsers()
+      .then((data) => {
+        setTopUsers(data);
+        done("members", "ready");
+      })
+      .catch(() => done("members", "error"));
+
     return () => {
       active = false;
     };
@@ -62,6 +114,10 @@ export default function HomePage() {
       <Hero />
       <ServicesSection status={status.services} />
       <GroomersSection status={status.groomers} />
+      <ProductsSection kind="popular" status={status.popular} onAdd={onAdd} />
+      <ProductsSection kind="new" status={status.fresh} onAdd={onAdd} />
+      <WhySection />
+      <TopMembers status={status.members} />
     </div>
   );
 }
