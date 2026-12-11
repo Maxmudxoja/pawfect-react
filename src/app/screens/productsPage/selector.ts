@@ -4,9 +4,9 @@ import { AppRootState } from "../../../lib/types/screen";
 
 const selectProductsPage = (state: AppRootState) => state.productsPage;
 
-export const retrieveRestaurant = createSelector(
+export const retrieveProducts = createSelector(
   selectProductsPage,
-  (productsPage) => productsPage.restaurant,
+  (productsPage) => productsPage.products,
 );
 
 export const retrieveChosenProduct = createSelector(
@@ -14,7 +14,7 @@ export const retrieveChosenProduct = createSelector(
   (productsPage) => productsPage.chosenProduct,
 );
 
-export const retrieveProducts = createSelector(
+export const retrieveRelatedProducts = createSelector(
   selectProductsPage,
-  (productsPage) => productsPage.products,
+  (productsPage) => productsPage.relatedProducts,
 );

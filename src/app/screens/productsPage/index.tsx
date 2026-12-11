@@ -3,7 +3,6 @@ import React from "react";
 import { Switch, Route, useRouteMatch } from "react-router-dom";
 import ChosenProduct from "./ChosenProduct";
 import Products from "./Products";
-import "../../../css/products.css";
 import "../../../css/shop.css";
 import { CartItem } from "../../../lib/types/search";
 import { AddResult } from "../../../lib/basket";
@@ -19,9 +18,7 @@ export default function ProductsPage(props: ProductPageProps) {
   return (
     <Switch>
       <Route path={`${products.path}/:productId`}>
-        <div className={"products-page"}>
-          <ChosenProduct onAdd={onAdd} />
-        </div>
+        <ChosenProduct onAdd={onAdd} />
       </Route>
       <Route path={`${products.path}`}>
         <Products onAdd={onAdd} />

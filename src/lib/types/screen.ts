@@ -24,9 +24,9 @@ export interface HomePageState {
 /** PRODUCT PAGE*/
 
 export interface ProductsPageState {
-  restaurant: Member | null;
-  chosenProduct: Product | null;
-  products: Product[];
+  products: Product[]; //        Shop ro'yxatining joriy sahifasi
+  chosenProduct: Product | null; // /products/:id
+  relatedProducts: Product[]; // shu kategoriyadan boshqa mahsulotlar
 }
 
 /** ORDERS PAGE*/

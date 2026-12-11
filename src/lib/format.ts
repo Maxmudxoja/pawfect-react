@@ -101,3 +101,7 @@ export const productTargetLabel = (target: string): string => {
   if (target === "CAT") return "For cats";
   return "For dogs & cats";
 };
+
+// Og'irlik: 1 kg dan kami grammda ("500 g"), qolgani kg da ("1.5 kg").
+export const formatWeight = (kg: number): string =>
+  kg < 1 ? `${Math.round(kg * 1000)} g` : `${Number(kg.toFixed(2))} kg`;

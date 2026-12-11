@@ -165,3 +165,238 @@
     flex: none;
   }
 }
+
+/* ============ MAHSULOT SAHIFASI (/products/:id) ============ */
+.pf-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pf-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--text-muted);
+}
+.pf-breadcrumb a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.pf-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.pf-breadcrumb [aria-current="page"] {
+  color: var(--text-muted);
+}
+
+.pf-detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* Galereya */
+.pf-gallery {
+  --swiper-theme-color: var(--action);
+  --swiper-navigation-size: 22px;
+}
+.pf-gallery-frame {
+  display: block;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--primary-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.pf-gallery-frame .swiper {
+  height: 100%;
+}
+.pf-gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Swiper strelkalari: oq doira ichida, krem fonda ham ko'rinadi. */
+.pf-gallery .swiper-button-prev,
+.pf-gallery .swiper-button-next {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.pf-gallery .swiper-button-disabled {
+  opacity: 0;
+}
+.pf-gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.pf-gallery-thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  cursor: pointer;
+}
+.pf-gallery-thumb[aria-pressed="true"] {
+  border-color: var(--action);
+}
+.pf-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-gallery-thumb:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Ma'lumot */
+.pf-detail-brand {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 15px;
+}
+.pf-detail-name {
+  margin: 4px 0 0;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.pf-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-detail-tags li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sidebar);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-detail-price {
+  margin: 20px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Qoldiq: oddiy — yashil, kam — sariq, tugagan — kulrang (hammasi >= 4.5:1). */
+.pf-stock {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--done-bg);
+  color: var(--done-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-stock--low {
+  background: var(--checked-in-bg);
+  color: var(--checked-in-fg);
+}
+.pf-stock--out {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
+.pf-detail-buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pf-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.pf-stepper-value {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+}
+.pf-detail-add {
+  flex: 1 1 200px;
+}
+.pf-detail-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.pf-detail-desc {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.pf-detail-desc h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.pf-detail-desc p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* O'xshash mahsulotlar */
+.pf-related {
+  margin-top: 64px;
+}
+.pf-related-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.pf-related-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+@media (max-width: 899px) {
+  .pf-detail-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pf-gallery {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-detail-name {
+    font-size: 26px;
+  }
+  .pf-detail-price {
+    font-size: 26px;
+  }
+  .pf-related {
+    margin-top: 48px;
+  }
+}

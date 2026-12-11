@@ -149,6 +149,16 @@
   margin: 6px 0 0;
 }
 
+/* "See all →" kabi bo'lim havolasi. */
+.pf-section-link {
+  flex: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf-section-link:hover {
+  text-decoration: underline;
+}
+
 .pf-pager {
   display: flex;
   align-items: center;

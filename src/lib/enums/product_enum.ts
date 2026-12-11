@@ -35,3 +35,6 @@ export const PRODUCT_SORT_FIELDS = [
   "productViews",
 ] as const;
 export type ProductSortField = (typeof PRODUCT_SORT_FIELDS)[number];
+
+// Qoldiq shu songa teng yoki kam bo'lsa "Only N left" ko'rsatiladi (backend admin'dagi "kam qolgan" chegarasi bilan bir xil).
+export const LOW_STOCK_THRESHOLD = 3;
