@@ -1,5 +1,5 @@
 // Bron type'lari — backend src/libs/types/booking.ts ga mos.
-import { BookingStatus } from "../enums/booking_enum";
+import { BookingScope, BookingStatus } from "../enums/booking_enum";
 import { PetSize } from "../enums/pet_enum";
 import { Pet } from "./pet";
 import { Groomer, Service } from "./service";
@@ -52,9 +52,10 @@ export interface AvailableSlot {
   endAt: string;
 }
 
-// GET /booking/my query'si.
+// GET /booking/my query'si: bookingStatus YOKI scope (ikkalasi birga -> 400).
 export interface BookingInquiry {
   page: number;
   limit: number;
   bookingStatus?: BookingStatus;
+  scope?: BookingScope;
 }

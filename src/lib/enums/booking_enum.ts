@@ -23,6 +23,21 @@ export const ACTIVE_BOOKING_STATUSES: BookingStatus[] = (Object.keys(BOOKING_TRA
   (status) => BOOKING_TRANSITIONS[status].length > 0,
 );
 
+// O'tgan (yakunlangan, lekin bekor qilinmagan) statuslar: keyingi o'tishi yo'q, CANCELLED dan tashqari (hozir DONE, NO_SHOW).
+export const PAST_BOOKING_STATUSES: BookingStatus[] = (Object.keys(BOOKING_TRANSITIONS) as BookingStatus[]).filter(
+  (status) => BOOKING_TRANSITIONS[status].length === 0 && status !== BookingStatus.CANCELLED,
+);
+
+// GET /booking/my?scope= qiymatlari (kichik harf — URL parametri). Saralash va sahifalashni server qiladi:
+//   upcoming -> ACTIVE_BOOKING_STATUSES, eng yaqini tepada; past va cancelled -> eng yangisi tepada.
+export const BOOKING_SCOPES = ["upcoming", "past", "cancelled"] as const;
+export type BookingScope = (typeof BOOKING_SCOPES)[number];
+export const BOOKING_SCOPE_STATUSES: Record<BookingScope, BookingStatus[]> = {
+  upcoming: ACTIVE_BOOKING_STATUSES,
+  past: PAST_BOOKING_STATUSES,
+  cancelled: [BookingStatus.CANCELLED],
+};
+
 // Hamma vaqtlar 30 daqiqalik slotlarga bo'linadi.
 export const SLOT_MINUTES = 30;
 

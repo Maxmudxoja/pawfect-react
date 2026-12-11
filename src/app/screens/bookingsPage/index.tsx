@@ -1,6 +1,6 @@
 // BOOKINGS PAGE (/bookings, faqat login): mening bronlarim — Upcoming / Past / Cancelled tab'lari, bekor qilish, sahifalash.
-// Tab va sahifa URL'da (?tab=past&page=2). Backend /booking/my bitta status bilan filtrlaydi, shuning uchun
-// tab'dagi har status alohida so'raladi va mergeBookingPages bilan birlashtiriladi (saralash backend'dagidek).
+// Tab va sahifa URL'da (?tab=past&page=2). Tab = backend scope'i: filtr, saralash va sahifalashni server qiladi
+// (GET /booking/my?scope=upcoming&page=&limit=). Total yo'q — sahifa to'liq kelsa "Next" yoqiladi.
 import React, { useEffect, useMemo, useState } from "react";
 import { Button, Container, Skeleton, Tab, Tabs } from "@mui/material";
 import { Link, useHistory, useLocation } from "react-router-dom";
@@ -15,25 +15,20 @@ import { setBookings } from "./slice";
 import { retrieveBookings } from "./selector";
 import { Booking } from "../../../lib/types/booking";
 import { LoadStatus } from "../../../lib/types/common";
-import { BookingStatus } from "../../../lib/enums/booking_enum";
 import { confirmAction, getErrorMessage, toast } from "../../../lib/feedback";
 import { formatKRW } from "../../../lib/format";
 import {
   BOOKING_TABS,
-  BOOKING_TAB_DIRECTION,
-  BOOKING_TAB_STATUSES,
   BookingTab,
   BookingsQuery,
   buildBookingsQuery,
   formatBookingDate,
   formatSlotTime,
-  mergeBookingPages,
   parseBookingsQuery,
 } from "../../../lib/booking";
 import "../../../css/booking.css";
 
 export const BOOKINGS_PAGE_SIZE = 5;
-const MAX_LIMIT = 50; // backend /booking/my limit chegarasi
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -45,19 +40,6 @@ const EMPTY_TEXT: Record<BookingTab, string> = {
   upcoming: "No upcoming bookings",
   past: "No past bookings yet",
   cancelled: "No cancelled bookings",
-};
-
-// Bitta status bo'yicha saralangan ro'yxatning birinchi `need` tasi (kerak bo'lsa 50 talik sahifalar bilan).
-const fetchStatusUpTo = async (bookingStatus: BookingStatus, need: number): Promise<Booking[]> => {
-  const service = new BookingService();
-  if (need <= MAX_LIMIT) return service.getMyBookings({ bookingStatus, page: 1, limit: need });
-  const result: Booking[] = [];
-  for (let page = 1; result.length < need; page += 1) {
-    const chunk = await service.getMyBookings({ bookingStatus, page, limit: MAX_LIMIT });
-    result.push(...chunk);
-    if (chunk.length < MAX_LIMIT) break;
-  }
-  return result;
 };
 
 interface BookingsPageProps {
@@ -91,7 +73,6 @@ function BookingsList({ memberId }: { memberId: string }) {
 
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [error, setError] = useState("");
-  const [hasNext, setHasNext] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -104,14 +85,11 @@ function BookingsList({ memberId }: { memberId: string }) {
     let cancelled = false;
     setStatus("loading");
     const { tab, page } = parseBookingsQuery(queryKey);
-    // Keyingi sahifa bormi — bilish uchun har statusdan page*size+1 ta olamiz.
-    const need = page * BOOKINGS_PAGE_SIZE + 1;
-    Promise.all(BOOKING_TAB_STATUSES[tab].map((s) => fetchStatusUpTo(s, need)))
-      .then((lists) => {
+    new BookingService()
+      .getMyBookings({ scope: tab, page, limit: BOOKINGS_PAGE_SIZE })
+      .then((data) => {
         if (cancelled) return;
-        const result = mergeBookingPages(lists, BOOKING_TAB_DIRECTION[tab], page, BOOKINGS_PAGE_SIZE);
-        setBookings(result.items);
-        setHasNext(result.hasNext);
+        setBookings(data);
         setStatus("ready");
       })
       .catch((err) => {
@@ -153,6 +131,7 @@ function BookingsList({ memberId }: { memberId: string }) {
   };
 
   const hasPrev = query.page > 1;
+  const hasNext = status === "ready" && bookings.length === BOOKINGS_PAGE_SIZE;
   const activeTab = BOOKING_TABS.find((tab) => tab.key === query.tab) ?? BOOKING_TABS[0];
 
   return (

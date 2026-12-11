@@ -1,12 +1,12 @@
 // lib/booking.ts: 14 kunlik sanalar va ish kunlari (KST, kun almashish chegarasi), vaqtlarni guruhlash,
 // o'lcham bo'yicha narx/davomiylik, bron qadamlari va status -> tab.
-import { BookingStatus } from "./enums/booking_enum";
+import { BOOKING_SCOPE_STATUSES, BookingStatus } from "./enums/booking_enum";
 import { GroomerStatus } from "./enums/service_enum";
 import { PetSize } from "./enums/pet_enum";
 import { AvailableSlot } from "./types/booking";
 import { Groomer } from "./types/service";
 import {
-  BOOKING_TAB_STATUSES,
+  BOOKING_TABS,
   addDaysToKey,
   bookingDays,
   bookingTabOf,
@@ -21,7 +21,6 @@ import {
   formatSlotTime,
   groupSlots,
   isBookableDate,
-  mergeBookingPages,
   parseBookQuery,
   resolveStep,
   sizeOption,
@@ -158,17 +157,9 @@ describe("my bookings tabs", () => {
     expect(bookingTabOf(BookingStatus.DONE)).toBe("past");
     expect(bookingTabOf(BookingStatus.NO_SHOW)).toBe("past");
     expect(bookingTabOf(BookingStatus.CANCELLED)).toBe("cancelled");
-    expect(BOOKING_TAB_STATUSES.upcoming).toEqual(["BOOKED", "CHECKED_IN"]);
-    expect(BOOKING_TAB_STATUSES.past).toEqual(["DONE", "NO_SHOW"]);
-  });
-
-  it("merges per-status pages into one sorted page", () => {
-    const b = (id: string, day: number) => ({ _id: id, startAt: `2026-12-${String(day).padStart(2, "0")}T10:00:00+09:00` });
-    const done = [b("d1", 10), b("d2", 5), b("d3", 1)];
-    const noShow = [b("n1", 8), b("n2", 2)];
-    expect(mergeBookingPages([done, noShow], -1, 1, 2)).toEqual({ items: [b("d1", 10), b("n1", 8)], hasNext: true });
-    expect(mergeBookingPages([done, noShow], -1, 3, 2)).toEqual({ items: [b("d3", 1)], hasNext: false });
-    expect(mergeBookingPages([[b("x", 20)], [b("y", 15)]], 1, 1, 5).items.map((i) => i._id)).toEqual(["y", "x"]);
+    expect(BOOKING_SCOPE_STATUSES.upcoming).toEqual(["BOOKED", "CHECKED_IN"]);
+    expect(BOOKING_SCOPE_STATUSES.past).toEqual(["DONE", "NO_SHOW"]);
+    expect(BOOKING_TABS.map((tab) => tab.key)).toEqual(["upcoming", "past", "cancelled"]);
   });
 
   it("allows cancel only for BOOKED and 2+ hours ahead", () => {

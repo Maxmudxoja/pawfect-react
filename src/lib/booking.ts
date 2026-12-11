@@ -1,9 +1,11 @@
 // BRON YORDAMCHILARI (sof funksiyalar, React'siz): sanalar (KST), ish kunlari, vaqtlarni guruhlash, o'lcham bo'yicha
-// narx/davomiylik, bron qadamlari (URL), "Mening bronlarim" tab'lari va bekor qilish qoidasi.
+// narx/davomiylik, bron qadamlari (URL), "Mening bronlarim" tab'lari (backend scope) va bekor qilish qoidasi.
 // Qoidalar backend Booking.service / booking_enum bilan mos — UI faqat ko'rsatadi, haqiqiy tekshiruv serverda.
 import {
-  ACTIVE_BOOKING_STATUSES,
   BOOKING_MAX_DAYS,
+  BOOKING_SCOPES,
+  BOOKING_SCOPE_STATUSES,
+  BookingScope,
   BOOKING_TRANSITIONS,
   BookingStatus,
   CANCEL_LIMIT_MINUTES,
@@ -232,32 +234,26 @@ export const changeSelection = (sel: BookSelection, patch: Partial<BookSelection
 
 /** MENING BRONLARIM: tab'lar */
 
-export type BookingTab = "upcoming" | "past" | "cancelled";
+// Tab = backend scope'i (upcoming | past | cancelled): filtr, saralash va sahifalash serverda.
+export type BookingTab = BookingScope;
 
-export const BOOKING_TABS: { key: BookingTab; label: string }[] = [
-  { key: "upcoming", label: "Upcoming" },
-  { key: "past", label: "Past" },
-  { key: "cancelled", label: "Cancelled" },
-];
-
-// Aktiv statuslar (BOOKED, CHECKED_IN) — kelgusi; CANCELLED — bekor; qolgani (DONE, NO_SHOW) — o'tgan.
-export const bookingTabOf = (status: BookingStatus): BookingTab => {
-  if (ACTIVE_BOOKING_STATUSES.includes(status)) return "upcoming";
-  if (status === BookingStatus.CANCELLED) return "cancelled";
-  return "past";
+export const BOOKING_TAB_LABELS: Record<BookingTab, string> = {
+  upcoming: "Upcoming",
+  past: "Past",
+  cancelled: "Cancelled",
 };
 
-export const BOOKING_TAB_STATUSES: Record<BookingTab, BookingStatus[]> = {
-  upcoming: Object.values(BookingStatus).filter((s) => bookingTabOf(s) === "upcoming"),
-  past: Object.values(BookingStatus).filter((s) => bookingTabOf(s) === "past"),
-  cancelled: Object.values(BookingStatus).filter((s) => bookingTabOf(s) === "cancelled"),
-};
+export const BOOKING_TABS: { key: BookingTab; label: string }[] = BOOKING_SCOPES.map((key) => ({
+  key,
+  label: BOOKING_TAB_LABELS[key],
+}));
 
-// Kelgusi — eng yaqini tepada; qolganlari — eng yangisi tepada (backend getMyBookings saralashi bilan bir xil).
-export const BOOKING_TAB_DIRECTION: Record<BookingTab, 1 | -1> = { upcoming: 1, past: -1, cancelled: -1 };
+// Status qaysi tab'da ko'rinadi (backend BOOKING_SCOPE_STATUSES jadvalidan).
+export const bookingTabOf = (status: BookingStatus): BookingTab =>
+  BOOKING_SCOPES.find((scope) => BOOKING_SCOPE_STATUSES[scope].includes(status)) ?? "past";
 
 export const parseBookingTab = (value: string | null): BookingTab =>
-  value === "past" || value === "cancelled" ? value : "upcoming";
+  BOOKING_SCOPES.find((scope) => scope === value) ?? "upcoming";
 
 // /bookings?tab=past&page=2 — tab va sahifa URL'da (Back ishlaydi).
 export interface BookingsQuery {
@@ -277,25 +273,6 @@ export const buildBookingsQuery = ({ tab, page }: BookingsQuery): string => {
   if (page > 1) params.set("page", String(page));
   const search = params.toString();
   return search ? `?${search}` : "";
-};
-
-// Backend /booking/my bitta status bilan filtrlaydi. Bir tab'da bir nechta status bo'lsa, har biridan kamida
-// page*size+1 ta olib (lists), shu yerda birlashtiramiz: saralash -> kerakli sahifa -> keyingisi bormi.
-export const mergeBookingPages = <B extends Pick<Booking, "_id" | "startAt">>(
-  lists: B[][],
-  direction: 1 | -1,
-  page: number,
-  size: number,
-): { items: B[]; hasNext: boolean } => {
-  const merged = lists
-    .flat()
-    .sort(
-      (a, b) =>
-        direction * (new Date(a.startAt).getTime() - new Date(b.startAt).getTime()) ||
-        direction * a._id.localeCompare(b._id),
-    );
-  const start = (page - 1) * size;
-  return { items: merged.slice(start, start + size), hasNext: merged.length > start + size };
 };
 
 /** BEKOR QILISH */

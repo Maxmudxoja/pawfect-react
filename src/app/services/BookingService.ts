@@ -33,7 +33,7 @@ class BookingService {
     }
   }
 
-  // GET /booking/my — mening bronlarim (petData, serviceData, groomerData bilan). bookingStatus — bitta status.
+  // GET /booking/my — mening bronlarim (petData, serviceData, groomerData bilan). filtr: scope (upcoming | past | cancelled) yoki bitta bookingStatus.
   public async getMyBookings(input: BookingInquiry): Promise<Booking[]> {
     try {
       const result = await api.get<Booking[]>("/booking/my", { params: input });
