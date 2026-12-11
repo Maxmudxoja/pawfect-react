@@ -33,6 +33,7 @@
 
 .pf-nav-link {
   padding: 8px 12px;
+  white-space: nowrap; /* "My pets" ikki qatorga bo'linmasin */
   border-radius: var(--radius-sm);
   color: var(--text);
   font-weight: 600;
@@ -61,6 +62,19 @@
 
 .pf-navbar-burger {
   display: none;
+}
+
+/* 900–1099px: login bo'lganda 7 ta havola + amallar sig'ishi uchun oraliqlar kichrayadi. */
+@media (max-width: 1099px) {
+  .pf-navbar-inner {
+    gap: 12px;
+  }
+  .pf-navbar-links {
+    gap: 0;
+  }
+  .pf-nav-link {
+    padding: 8px 8px;
+  }
 }
 
 @media (max-width: 899px) {
