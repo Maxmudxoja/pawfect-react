@@ -69,11 +69,11 @@ Screenshots use the demo account and fictional demo data.
 
 | Area | Choice |
 |---|---|
-| UI | React 18, TypeScript 4.9 (Create React App 5) |
+| UI | React 18, TypeScript 4.9 (Create React App 5.0.1) |
 | State | Redux Toolkit 1.9 + reselect (one slice per page), React context for auth and refresh triggers |
 | Routing | react-router-dom 5 |
-| Components | MUI 5 with a custom "warm cream" theme, Swiper 8 (hero carousel, product gallery) |
-| HTTP | axios 0.27, one instance with `withCredentials` and a 401 interceptor |
+| Components | MUI 5 with a custom "warm cream" theme, Swiper 12 (hero carousel, product gallery) |
+| HTTP | axios 1.x, one instance with `withCredentials` and a 401 interceptor |
 | Font | Pretendard (same as the admin panel) |
 | Tests | Jest (react-scripts), 123 unit tests |
 
@@ -182,6 +182,11 @@ npx tsc --noEmit       # type check
 ### Demo account
 
 Run `npm run seed` and `npm run seed:demo -- --yes` in the backend, then log in with **`demo` / `demo1234`**. The demo member has two pets, upcoming bookings, orders and notifications.
+
+## Known issues
+
+- `npm audit` still reports 68 issues (1 critical, 16 high) in Create React App's build and dev-server tooling (webpack-dev-server, svgo, workbox and others). All of them come only through `react-scripts`, and none of these packages are part of the production bundle. The full fix is moving to Vite (planned).
+- Swiper 12's type definitions need TypeScript 5, while Create React App stays on TypeScript 4.9; until the Vite move, the small part of the Swiper instance the app uses is typed in `src/lib/types/swiper.ts`.
 
 ## Credits
 
