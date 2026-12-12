@@ -201,7 +201,7 @@ Home page photos are from [Unsplash](https://unsplash.com) (Unsplash License), r
 | [Family washing a golden retriever](https://unsplash.com/photos/family-washing-golden-retriever-in-backyard-SAwxJ8PHY3Q) | "Easy online booking" | CDC |
 | [Small dog looking up](https://unsplash.com/photos/ox9qImSaxY0) | "Reminders" (mirrored, warm tone) | Keytion |
 
-Product, pet and avatar photos come from the backend demo data; see the backend's [docs/CREDITS.md](https://github.com/Maxmudxoja/pawfect-backend/blob/develop/docs/CREDITS.md).
+Product, pet and avatar photos come from the backend demo data; see the backend's [docs/CREDITS.md](https://github.com/Maxmudxoja/pawfect-backend/blob/master/docs/CREDITS.md).
 
 ## Author
 
