@@ -10,8 +10,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard, Navigation } from "swiper";
-import type { Swiper as SwiperInstance } from "swiper";
+import { A11y, Keyboard, Navigation } from "swiper/modules";
+import type { SwiperInstance } from "../../../lib/types/swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import ProductCard from "../../components/productCard";
@@ -278,7 +278,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
           keyboard={{ enabled: true }}
           a11y={{ prevSlideMessage: "Previous photo", nextSlideMessage: "Next photo" }}
           onSwiper={setSwiper}
-          onSlideChange={(s) => setActive(s.activeIndex)}
+          onSlideChange={(s: SwiperInstance) => setActive(s.activeIndex)}
         >
           {images.map((image, i) => (
             <SwiperSlide key={image}>

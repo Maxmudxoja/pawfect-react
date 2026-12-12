@@ -9,8 +9,8 @@ import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectFade } from "swiper";
-import type { Swiper as SwiperInstance } from "swiper";
+import { Autoplay, EffectFade } from "swiper/modules";
+import type { SwiperInstance } from "../../../lib/types/swiper";
 import { useGlobals } from "../../hooks/useGlobals";
 import { formatKRW } from "../../../lib/format";
 import { FREE_DELIVERY_MIN } from "../../../lib/enums/order_enum";
@@ -156,7 +156,7 @@ export default function Hero({ onSignupClick }: HeroProps) {
         rewind
         autoplay={reduced ? false : { delay: AUTOPLAY_MS, disableOnInteraction: false }}
         onSwiper={setSwiper}
-        onSlideChange={(s) => setActive(s.activeIndex)}
+        onSlideChange={(s: SwiperInstance) => setActive(s.activeIndex)}
         className="pf-hero-swiper"
       >
         {slides.map((slide, i) => (
