@@ -1,23 +1,17 @@
-import axios from "axios";
-import { serverApi } from "../../lib/config";
+// PRODUCT SERVICE: /product/* endpoint'lari.
+import api from "./api";
 import { Product, ProductInquiry } from "../../lib/types/product";
 
 class ProductService {
-  private readonly path: string;
-
-  constructor() {
-    this.path = serverApi;
-  }
-
+  // GET /product/all — sotuvdagi mahsulotlar. Bo'sh qidiruv va berilmagan filtrlar yuborilmaydi
+  // (axios params ularni o'zi encode qiladi, undefined qiymatlarni tashlab ketadi).
   public async getProducts(input: ProductInquiry): Promise<Product[]> {
     try {
-      let url = `${this.path}/product/all?order=${input.order}&page=${input.page}&limit=${input.limit}`;
-      if (input.productCollection)
-        url += `&productCollection=${input.productCollection}`;
-      if (input.search) url += `&search=${input.search}`;
-      const result = await axios.get(url);
-      console.log("GetProducts: ", result);
-
+      const params: ProductInquiry = {
+        ...input,
+        search: input.search?.trim() || undefined,
+      };
+      const result = await api.get<Product[]>("/product/all", { params });
       return result.data;
     } catch (err) {
       console.log("Error, getProducts: ", err);
@@ -25,15 +19,16 @@ class ProductService {
     }
   }
 
+  // GET /product/:id — login bo'lsa backend ko'rishni (view) hisoblaydi, shuning uchun cookie ham boradi.
   public async getProduct(productId: string): Promise<Product> {
     try {
-      const url = `${this.path}/product/${productId}`;
-      const result = await axios.get(url, { withCredentials: true });
-      console.log("getProduct: ", result);
+      const result = await api.get<Product>(
+        `/product/${encodeURIComponent(productId)}`,
+      );
       return result.data;
     } catch (err) {
       console.log("Error, getProduct: ", err);
-      throw err; // xatoni chaqirgan joyga uzatamiz (u .catch() da ushlaydi)
+      throw err;
     }
   }
 }

@@ -1,19 +1,20 @@
+// PRODUCTS PAGE SELECTOR'lari: state.productsPage dan o'qish.
 import { createSelector } from "reselect";
-import ProductsPage from ".";
 import { AppRootState } from "../../../lib/types/screen";
 
 const selectProductsPage = (state: AppRootState) => state.productsPage;
-export const retrieveRestaurant = createSelector(
+
+export const retrieveProducts = createSelector(
   selectProductsPage,
-  (ProductsPage) => ProductsPage.restaurant,
+  (productsPage) => productsPage.products,
 );
 
 export const retrieveChosenProduct = createSelector(
   selectProductsPage,
-  (ProductsPage) => ProductsPage.chosenProduct,
+  (productsPage) => productsPage.chosenProduct,
 );
 
-export const retrieveProduct = createSelector(
+export const retrieveRelatedProducts = createSelector(
   selectProductsPage,
-  (ProductsPage) => ProductsPage.products,
+  (productsPage) => productsPage.relatedProducts,
 );

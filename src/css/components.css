@@ -1,0 +1,349 @@
+/* UMUMIY KOMPONENTLAR: grid, kartochka, chip, mahsulot kartochkasi, bo'sh holat va "suzib kirish" animatsiyasi.
+   Bir nechta sahifa (Home, Shop, Orders ...) ishlatadi, shuning uchun App'da bir marta import qilinadi. */
+
+/* ============ GRID VA KARTOCHKALAR ============ */
+.pf-grid {
+  display: grid;
+  gap: 20px;
+}
+.pf-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pf-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.pf-card-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.pf-card-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.pf-chip {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--booked-fg);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* ============ MAHSULOT KARTOCHKASI (components/productCard) ============ */
+.pf-product-card {
+  padding: 0;
+  overflow: hidden;
+}
+.pf-product-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--primary-tint);
+  overflow: hidden;
+}
+.pf-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-product-target {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.pf-product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+.pf-product-brand {
+  margin: 0;
+  font-size: 13px;
+}
+.pf-product-name {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.pf-product-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+.pf-product-name a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.pf-product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.pf-product-price {
+  font-size: 17px;
+  font-weight: 600;
+}
+.pf-product-add {
+  background: var(--primary-tint);
+  color: var(--booked-fg);
+}
+.pf-product-add:hover {
+  background: #f8d2bf;
+}
+.pf-product-soldout {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--off-bg);
+  color: var(--off-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ============ SAHIFA SARLAVHASI VA SAHIFALASH (Shop, Orders ...) ============ */
+.pf-page {
+  padding: 40px 0 72px;
+}
+.pf-page-head {
+  margin-bottom: 24px;
+}
+/* Sarlavha + o'ng tomonda amal tugmasi (masalan "Add pet"). */
+.pf-page-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pf-page-ko {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.pf-page-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.pf-page-sub {
+  margin: 6px 0 0;
+}
+
+/* Breadcrumb (Shop / Toy / ..., My pets / Bori / ...). */
+.pf-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pf-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--text-muted);
+}
+.pf-breadcrumb a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.pf-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.pf-breadcrumb [aria-current="page"] {
+  color: var(--text-muted);
+}
+
+/* "See all →" kabi bo'lim havolasi. */
+.pf-section-link {
+  flex: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf-section-link:hover {
+  text-decoration: underline;
+}
+
+.pf-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.pf-pager-page {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Bo'sh / xato holat. */
+.pf-empty {
+  margin: 0;
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+.pf-empty-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pf-empty .MuiButton-root {
+  margin-top: 16px;
+}
+
+/* Forma bo'laklari (pet formasi, profil): maydon izohi, ikki ustunli to'r, amallar qatori. */
+.pf-field-help {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.pf-field-help.is-error {
+  color: var(--danger-fg);
+}
+
+.pf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 8px;
+}
+.pf-form-wide {
+  grid-column: 1 / -1;
+}
+
+.pf-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 599px) {
+  .pf-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-form-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Status tab'lari (buyurtmalar, bronlar). */
+.pf-tabs {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-tabs .MuiTab-root {
+  min-height: 48px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.pf-tabs .MuiTab-root.Mui-selected {
+  color: var(--accent-text);
+}
+.pf-tabs .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--action);
+}
+
+/* Status belgisi (buyurtma va bron): admin'dagi status ranglari (fon / matn, hammasi >= 4.5:1). */
+.pf-status {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf-status--booked {
+  background: var(--booked-bg);
+  color: var(--booked-fg);
+}
+.pf-status--checked-in {
+  background: var(--checked-in-bg);
+  color: var(--checked-in-fg);
+}
+.pf-status--done {
+  background: var(--done-bg);
+  color: var(--done-fg);
+}
+.pf-status--off {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Kartochkalar: ota element .pf-reveal ekranga kirganda (useReveal) navbat bilan suzib chiqadi. */
+  .pf-reveal .pf-reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .pf-reveal.is-visible .pf-reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pf-product-media img {
+    transition: transform 0.4s var(--ease);
+  }
+  .pf-product-card:hover .pf-product-media img {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 1199px) {
+  .pf-grid--3,
+  .pf-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-page {
+    padding: 28px 0 56px;
+  }
+  .pf-page-title {
+    font-size: 28px;
+  }
+  .pf-grid--3,
+  .pf-grid--4 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,94 +1,51 @@
-.foot-desc-txt {
-  margin-top: 22px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
+/* FOOTER (components/footer). */
+.pf-footer {
+  margin-top: 64px;
+  background: var(--sidebar);
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
 }
 
-.sns-context {
-  margin-top: 17px;
-  width: 137px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.pf-footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
 }
 
-.foot-category-title {
-  width: 106px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 34px;
-  color: #c5c8c9;
+.pf-footer-brand p {
+  margin: 14px 0 0;
+  max-width: 360px;
 }
 
-.foot-category-link {
-  margin-top: 20px;
-  height: 170px;
+.pf-footer-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.pf-footer-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 170px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
+  gap: 8px;
 }
 
-.foot-category-link a {
-  color: #e3c08d;
+.pf-footer-col a {
+  color: var(--text);
   text-decoration: none;
-  cursor: pointer;
+}
+.pf-footer-col a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
 }
 
-.find-us {
-  display: flex;
-  flex-direction: row;
+.pf-footer-copy {
+  margin: 40px 0 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
 }
 
-.find-us span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
-  color: #c5c8c9;
-}
-
-.find-us div {
-  margin-left: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.copyright-txt {
-  margin-top: 17px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.foot-category-title:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-  transform-origin: 0% 50%;
-}
-
-.foot-category-title:hover:after {
-  transform: scaleX(1);
+@media (max-width: 699px) {
+  .pf-footer-inner {
+    grid-template-columns: 1fr;
+  }
 }

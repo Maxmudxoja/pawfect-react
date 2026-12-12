@@ -1,0 +1,377 @@
+/* SHOP (/products): filtrlar paneli, kategoriya chip'lari, segment tugmalar va natijalar.
+   Umumiy grid, mahsulot kartochkasi, sahifa sarlavhasi va pager — css/components.css da. */
+
+.pf-shop-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.pf-shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pf-shop-search {
+  flex: 1 1 260px;
+}
+.pf-shop-sort {
+  flex: 0 0 200px;
+}
+
+/* Segment tugmalar (All pets / Dogs / Cats): tanlangan = --action fon + oq matn (5.17:1). */
+.pf-segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.pf-segmented-item {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-segmented-item:hover {
+  background: var(--primary-tint);
+}
+.pf-segmented-item[aria-pressed="true"] {
+  background: var(--action);
+  color: #fff;
+}
+
+/* Kategoriya chip'lari: tanlangani --action fon + oq matn, qolganlari tint fon + to'q matn (6.92:1). */
+.pf-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pf-filter-chip {
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-filter-chip:hover {
+  background: var(--primary-tint);
+  border-color: var(--primary-tint);
+}
+.pf-filter-chip[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+}
+
+.pf-segmented-item:focus-visible,
+.pf-filter-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.pf-shop-results {
+  scroll-margin-top: 96px; /* sahifa almashganda sticky navbar ostida qolmasin */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-segmented-item,
+  .pf-filter-chip {
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+  .pf-shop-grid .pf-reveal-item {
+    animation: pf-fade-up 0.4s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  @keyframes pf-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Shop grid: 4 -> 3 -> 2 ustun (telefonda ham 2 ta — ro'yxatni ko'zdan kechirish oson). */
+@media (max-width: 1199px) {
+  .pf-grid.pf-shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .pf-grid.pf-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-shop-sort {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-grid.pf-shop-grid {
+    gap: 12px;
+  }
+  .pf-shop-grid .pf-product-body {
+    padding: 10px 12px 12px;
+  }
+  .pf-shop-grid .pf-product-name {
+    font-size: 14px;
+  }
+  .pf-shop-filters {
+    padding: 12px;
+  }
+  .pf-shop-toolbar > * {
+    flex: 1 1 100%;
+  }
+  .pf-segmented {
+    display: flex;
+  }
+  .pf-segmented-item {
+    flex: 1;
+  }
+  /* Chip'lar bir qatorda gorizontal suriladi. */
+  .pf-filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -12px;
+    padding: 2px 12px 4px;
+    scrollbar-width: none;
+  }
+  .pf-filter-chip {
+    flex: none;
+  }
+}
+
+/* ============ MAHSULOT SAHIFASI (/products/:id) ============ */
+.pf-detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* Galereya */
+.pf-gallery {
+  --swiper-theme-color: var(--action);
+  --swiper-navigation-size: 22px;
+}
+.pf-gallery-frame {
+  display: block;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--primary-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.pf-gallery-frame .swiper {
+  height: 100%;
+}
+.pf-gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Swiper strelkalari: oq doira ichida, krem fonda ham ko'rinadi. */
+.pf-gallery .swiper-button-prev,
+.pf-gallery .swiper-button-next {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.pf-gallery .swiper-button-disabled {
+  opacity: 0;
+}
+.pf-gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.pf-gallery-thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  cursor: pointer;
+}
+.pf-gallery-thumb[aria-pressed="true"] {
+  border-color: var(--action);
+}
+.pf-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-gallery-thumb:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Ma'lumot */
+.pf-detail-brand {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 15px;
+}
+.pf-detail-name {
+  margin: 4px 0 0;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.pf-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-detail-tags li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sidebar);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-detail-price {
+  margin: 20px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Qoldiq: oddiy — yashil, kam — sariq, tugagan — kulrang (hammasi >= 4.5:1). */
+.pf-stock {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--done-bg);
+  color: var(--done-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-stock--low {
+  background: var(--checked-in-bg);
+  color: var(--checked-in-fg);
+}
+.pf-stock--out {
+  background: var(--off-bg);
+  color: var(--off-fg);
+}
+
+.pf-detail-buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pf-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.pf-stepper-value {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+}
+.pf-detail-add {
+  flex: 1 1 200px;
+}
+.pf-detail-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.pf-detail-desc {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.pf-detail-desc h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.pf-detail-desc p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* O'xshash mahsulotlar */
+.pf-related {
+  margin-top: 64px;
+}
+.pf-related-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.pf-related-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+@media (max-width: 899px) {
+  .pf-detail-main {
+    grid-template-columns: minmax(0, 1fr); /* 1fr ning min-width: auto si Swiper'ni kengaytirib gorizontal scroll berardi */
+    gap: 28px;
+  }
+  .pf-gallery {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-detail-name {
+    font-size: 26px;
+  }
+  .pf-detail-price {
+    font-size: 26px;
+  }
+  .pf-related {
+    margin-top: 48px;
+  }
+}

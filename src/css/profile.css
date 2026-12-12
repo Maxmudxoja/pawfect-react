@@ -1,0 +1,135 @@
+/* MY PAGE (/my-page): chapda profil formasi, o'ngda ballar, statistika, tezkor havolalar va Logout.
+   Forma bo'laklari (pf-form-grid, pf-field-help, pf-form-actions) — css/components.css da. */
+
+.pf-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.pf-profile-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pf-card.pf-profile-form {
+  gap: 24px;
+  padding: 28px;
+}
+
+.pf-profile-form .pf-form-grid {
+  row-gap: 16px;
+}
+
+.pf-profile-photo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.MuiAvatar-root.pf-profile-avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  font-size: 36px;
+  background: var(--primary-tint);
+  color: var(--accent-text);
+  border: 1px solid var(--border);
+}
+.pf-profile-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* O'ng ustun */
+.pf-profile-side {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .pf-profile-side {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.pf-card.pf-profile-points {
+  gap: 2px;
+  background: var(--primary-tint);
+  border-color: var(--primary-tint);
+}
+.pf-profile-points-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.pf-profile-points-value {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pf-profile-points-hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.pf-profile-stats dl {
+  margin: 12px 0 0;
+}
+.pf-profile-stats dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.pf-profile-stats dt {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.pf-profile-stats dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pf-card.pf-profile-links {
+  padding: 8px 0;
+}
+.pf-profile-links a {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf-profile-links a:hover {
+  color: var(--accent-text);
+  background: var(--bg);
+}
+
+@media (max-width: 899px) {
+  .pf-profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .pf-card.pf-profile-form {
+    padding: 20px 16px;
+  }
+  .pf-profile-photo {
+    align-items: flex-start;
+  }
+  .MuiAvatar-root.pf-profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+  }
+}
